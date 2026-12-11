@@ -1,0 +1,300 @@
+# Vwrite additions to the Tiếng Việt (vi) WordCraft catalog of craft-i18n.
+# tools/vwrite_i18n.py merges these rows into locales/vi/wordcraft.tsv at build time; a row here
+# replaces the craft-i18n row with the same context and English source text.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	Accessibility findings	Kết quả kiểm tra trợ năng
+	Agents can't open or save files: there is no agent folder. Choose one below.	Tác tử không thể mở hoặc lưu tệp: chưa có thư mục tác tử. Hãy chọn một thư mục bên dưới.
+	Agents can't open or save files: {error}	Tác tử không thể mở hoặc lưu tệp: {error}
+	Only you can change these settings: a click or key an automation client sends doesn't count.	Chỉ bạn mới thay đổi được các cài đặt này: lần nhấp hoặc phím do ứng dụng tự động hóa gửi sẽ không được tính.
+	Let AI agents use this window	Cho phép tác tử AI dùng cửa sổ này
+	AI apps on this computer connect through `wordcraft-cli mcp` given WordCraft's agent folders as its roots (Documents/ArtCraft/Agents/WordCraft, unless WordCraft's settings file names others), and open and save files only there.	Ứng dụng AI trên máy tính này kết nối qua `wordcraft-cli mcp` với các thư mục tác tử của Vwrite làm gốc (Documents/ArtCraft/Agents/WordCraft, trừ khi tệp cài đặt chỉ định thư mục khác), và chỉ mở, lưu tệp ở đó.
+	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	Không đọc được từ điển chính tả cho {language}, nên ngôn ngữ này không được kiểm tra. Tệp: {file}. Lý do: {reason}
+	{chars} characters	{chars} ký tự
+	{selected} of {chars} characters	{selected} trên {chars} ký tự
+	{chars} characters (no spaces)	{chars} ký tự (không tính khoảng trắng)
+	{selected} of {chars} characters (no spaces)	{selected} trên {chars} ký tự (không tính khoảng trắng)
+	Check box	Hộp kiểm
+	Choose item	Chọn mục
+	Content controls	Điều khiển nội dung
+	Choose date	Chọn ngày
+	Vwrite	Vwrite
+	A free, open-source word processor with a Vietnamese interface.\nVwrite is a modified version of WordCraft by the ArtCraft Team and contributors.	Trình soạn thảo văn bản miễn phí, mã nguồn mở, giao diện tiếng Việt.\nVwrite là phiên bản sửa đổi của WordCraft do ArtCraft Team và các cộng tác viên phát triển.
+	Source code: github.com/kithuatscn-create/VNoffice	Mã nguồn: github.com/kithuatscn-create/VNoffice
+	Based on WordCraft: github.com/storytold/wordcraft	Dựa trên WordCraft: github.com/storytold/wordcraft
+	Crop on the page works on unturned pictures: set Rotation to 0° first, or use the crop boxes	Cắt trực tiếp trên trang chỉ dùng cho ảnh không xoay: hãy đặt Xoay về 0° trước, hoặc dùng các ô cắt
+	Picture source	Nguồn ảnh
+	The document changed while the file dialog was open.	Tài liệu đã thay đổi trong lúc hộp thoại tệp đang mở.
+	No new sources in that file	Tệp đó không có nguồn trích dẫn mới
+	Imported 1 source	Đã nhập 1 nguồn
+	Imported {n} sources	Đã nhập {n} nguồn
+	Word template	Mẫu Word
+	Or install it for every app: select the font files, right-click and choose Install, then restart WordCraft.	Hoặc cài cho mọi ứng dụng: chọn các tệp phông, nhấp chuột phải và chọn Install, rồi khởi động lại Vwrite.
+	Or install it for every app: double-click each font file and choose Install in Font Book, then restart WordCraft.	Hoặc cài cho mọi ứng dụng: nhấp đúp từng tệp phông và chọn Cài đặt trong Font Book, rồi khởi động lại Vwrite.
+	Or install it for every app: copy the font files to the .local/share/fonts folder in your home folder, then restart WordCraft.	Hoặc cài cho mọi ứng dụng: chép các tệp phông vào thư mục .local/share/fonts trong thư mục nhà, rồi khởi động lại Vwrite.
+	Get the Missing Fonts	Tải các Phông còn thiếu
+	Don't show this again	Không hiện lại thông báo này
+	None of the fonts this document is missing can be downloaded free of charge from their publisher.	Không phông nào mà tài liệu này thiếu có thể tải miễn phí từ nhà phát hành.
+	Text in a missing font is shown in another font, so it may not look as it was written. The downloads are free of charge.	Văn bản dùng phông bị thiếu được hiển thị bằng phông khác, nên có thể trông khác bản gốc. Các bản tải xuống đều miễn phí.
+	Shown as {fonts} · {publisher}	Hiển thị bằng {fonts} · {publisher}
+	Its licence limits who may use it: read the terms first.	Giấy phép của phông này giới hạn người được dùng: hãy đọc điều khoản trước.
+	Fonts come with licence terms. Read the publisher's terms on the download page: following them is up to you.	Phông chữ đi kèm điều khoản giấy phép. Hãy đọc điều khoản của nhà phát hành trên trang tải xuống: tuân thủ là trách nhiệm của bạn.
+	Then add it to WordCraft	Sau đó thêm vào Vwrite
+	Download the font. If it comes as a .zip file, unpack it.	Tải phông về. Nếu là tệp .zip, hãy giải nén.
+	Pick the font files:	Chọn các tệp phông:
+	Select a shape, text box or drawing canvas to format it.	Chọn một hình, hộp văn bản hoặc khung vẽ để định dạng.
+	Layout & Properties	Bố cục & Thuộc tính
+	No line	Không có đường
+	Solid line	Đường liền
+	Dash type	Kiểu nét đứt
+	Cap type	Kiểu đầu nét
+	Vertical alignment	Căn theo chiều dọc
+	Text direction	Hướng văn bản
+	Stop color	Màu điểm dừng
+	Lasso selection	Chọn bằng thòng lọng
+	Old menu keys	Phím tắt menu cũ
+	Couldn't get the list of languages: {error}	Không lấy được danh sách ngôn ngữ: {error}
+	Couldn't install: {error}	Không cài được: {error}
+	Only you can turn on downloading: click the button yourself. Agents can install once it is on.	Chỉ bạn mới bật được việc tải xuống: hãy tự nhấp nút. Tác tử có thể cài đặt sau khi đã bật.
+	Couldn't turn on downloading: {error}	Không bật được việc tải xuống: {error}
+	Couldn't remove: {error}	Không gỡ được: {error}
+	{language} proofing isn't installed.	Chưa cài gói soát lỗi {language}.
+	Install ({size})	Cài đặt ({size})
+	Installing… {percent}%	Đang cài… {percent}%
+	Install	Cài đặt
+	Getting the list of languages…	Đang lấy danh sách ngôn ngữ…
+	Licence: {licence}. Source: {source}	Giấy phép: {licence}. Nguồn: {source}
+	Installing turns on downloading of fonts and Language packs from GitHub.	Cài đặt sẽ bật việc tải phông chữ và gói Ngôn ngữ từ GitHub.
+	Language packs come from a test source: {source}	Gói ngôn ngữ đến từ nguồn thử nghiệm: {source}
+	Own name and code	Tên gốc và mã
+	Installed	Đã cài
+	Language packs aren't available in the browser.	Gói ngôn ngữ không dùng được trong trình duyệt.
+	Language packs need the font store folder, and there is none on this computer.	Gói ngôn ngữ cần thư mục kho phông, nhưng máy tính này chưa có.
+	Languages	Ngôn ngữ
+	Language data	Dữ liệu ngôn ngữ
+	The spelling and hyphenation data WordCraft uses, and their licences.	Dữ liệu chính tả và ngắt âm tiết mà Vwrite sử dụng, cùng giấy phép của chúng.
+	Repeated word	Từ lặp lại
+	This document has content Markdown can't hold. Changing the text here removes it; one Undo afterwards brings it back.	Tài liệu này có nội dung Markdown không chứa được. Sửa văn bản ở đây sẽ xóa nội dung đó; một lần Hoàn tác sau đó sẽ khôi phục lại.
+	Markdown Source	Mã nguồn Markdown
+	Markdown Source takes up to 2 MB of text	Mã nguồn Markdown nhận tối đa 2 MB văn bản
+	Turning object	Đối tượng đang xoay
+	Picked objects	Đối tượng đã chọn
+	Text box frame	Khung hộp văn bản
+	Object frame	Khung đối tượng
+	Connection sites	Điểm nối
+	Screen paper color:	Màu giấy trên màn hình:
+	Screen only. Document backgrounds, printing and exports keep their colours. Dark page and explicit Read Mode colours take precedence.	Chỉ trên màn hình. Nền tài liệu, bản in và tệp xuất giữ nguyên màu. Trang tối và màu riêng của Chế độ Đọc được ưu tiên.
+	Screen text smoothing:	Làm mịn chữ trên màn hình:
+	Screen only. Subpixel smoothing makes the edges of page text finer sideways, with faint colour in them, and takes longer to draw. Printing and exports are unchanged.	Chỉ trên màn hình. Làm mịn điểm ảnh con giúp cạnh chữ sắc nét hơn theo chiều ngang, có viền màu nhạt và vẽ lâu hơn. Bản in và tệp xuất không đổi.
+	Tell me when a document's missing fonts can be downloaded	Báo cho tôi khi có thể tải các phông còn thiếu của tài liệu
+	Status bar	Thanh trạng thái
+	Status bar count:	Bộ đếm trên thanh trạng thái:
+	You can also right-click the count in the status bar to change it.	Bạn cũng có thể nhấp chuột phải vào bộ đếm trên thanh trạng thái để thay đổi.
+	Dictionary file:	Tệp từ điển:
+	A custom-word dictionary file (.dic or plain text) used in conjunction with the main dictionary. Empty uses custom-dictionary.txt.	Tệp từ điển từ tùy chỉnh (.dic hoặc văn bản thuần) dùng cùng từ điển chính. Để trống sẽ dùng custom-dictionary.txt.
+	Default local file location:	Vị trí tệp cục bộ mặc định:
+	Open, and Save As for a document you have not saved yet, start in this folder.	Mở, và Lưu Dưới dạng cho tài liệu chưa lưu, sẽ bắt đầu ở thư mục này.
+	Hunspell .aff and .dic files here (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) are used before the system's.\nAn installed Language pack is used after this folder.	Các tệp Hunspell .aff và .dic ở đây (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) được dùng trước tệp của hệ thống.\nGói Ngôn ngữ đã cài được dùng sau thư mục này.
+	Animation effects are turned off because the window is drawn using software rendering.	Hiệu ứng chuyển động bị tắt vì cửa sổ đang được vẽ bằng phần mềm.
+	Linux display server	Máy chủ hiển thị Linux
+	Display server:	Máy chủ hiển thị:
+	Applies the next time WordCraft starts.	Có hiệu lực từ lần khởi động Vwrite tiếp theo.
+	Mouse wheel scroll speed:	Tốc độ cuộn bánh xe chuột:
+	Touchpad scroll speed:	Tốc độ cuộn bàn di chuột:
+	On X11, the touchpad follows the mouse wheel speed.	Trên X11, bàn di chuột theo tốc độ của bánh xe chuột.
+	Scrolling	Cuộn
+	Not set: the system's choice	Chưa đặt: theo lựa chọn của hệ thống
+	{language}: {file} (unreadable: {reason})	{language}: {file} (không đọc được: {reason})
+	Spanish (Latin America)	Tiếng Tây Ban Nha (Mỹ Latinh)
+	Spanish (Uruguay)	Tiếng Tây Ban Nha (Uruguay)
+	Gujarati	Tiếng Gujarat
+	The picture on the clipboard couldn't be read: {error}	Không đọc được ảnh trong bảng tạm: {error}
+	Printing opens the system print dialog, where you choose the printer.	Lệnh In mở hộp thoại in của hệ thống, nơi bạn chọn máy in.
+	Printing isn't available here. Use File › Export to save a PDF you can print from any viewer.	Không in được ở đây. Hãy dùng Tệp › Xuất để lưu PDF rồi in từ trình xem bất kỳ.
+	Pages:	Trang:
+	Booklets: duplex on the short edge. Blank pages are added at the end.	Sách nhỏ: in hai mặt lật theo cạnh ngắn. Trang trống được thêm vào cuối.
+	No printer	Không có máy in
+	(default)	(mặc định)
+	Printer Properties	Thuộc tính Máy in
+	Cancel printing	Hủy in
+	Print All Pages	In Tất cả Trang
+	The whole document	Toàn bộ tài liệu
+	Print Current Page	In Trang Hiện tại
+	Just this page	Chỉ trang này
+	Print Selection	In Vùng chọn
+	Just the pages with the selection	Chỉ các trang có vùng chọn
+	Custom Print	In Tùy chỉnh
+	Type specific pages, like 1-3, 5	Nhập các trang cụ thể, ví dụ 1-3, 5
+	Print Odd and Even Pages	In Trang Lẻ và Chẵn
+	Only Print Odd Pages	Chỉ In Trang Lẻ
+	Only Print Even Pages	Chỉ In Trang Chẵn
+	Printer Default Sides	Mặt in Mặc định của Máy in
+	Use the printer's own setting	Theo cài đặt của máy in
+	Print One Sided	In Một mặt
+	Only print on one side of the page	Chỉ in trên một mặt của tờ giấy
+	Print on Both Sides, Long Edge	In Hai mặt, Lật Cạnh dài
+	Flip pages on the long edge	Lật trang theo cạnh dài
+	Print on Both Sides, Short Edge	In Hai mặt, Lật Cạnh ngắn
+	Flip pages on the short edge	Lật trang theo cạnh ngắn
+	Collated	Đối chiếu
+	Uncollated	Không đối chiếu
+	Print in Color	In Màu
+	Pages print in their own colors	Trang in với màu gốc
+	Print in Grayscale	In Thang xám
+	Shades of gray only	Chỉ các sắc độ xám
+	Landscape Orientation	Hướng Ngang
+	Set by the pages per sheet	Do số trang mỗi tờ quyết định
+	Automatic Orientation	Hướng Tự động
+	Each page as it is laid out	Mỗi trang theo bố cục của nó
+	Portrait Orientation	Hướng Dọc
+	Scaled to fit	Co giãn cho vừa
+	Document Paper Size	Khổ giấy của Tài liệu
+	No Scaling	Không Co giãn
+	Print each page at its own size	In mỗi trang theo khổ riêng của nó
+	1 Page Per Sheet	1 Trang Mỗi Tờ
+	Booklet (left binding)	Sách nhỏ (đóng gáy trái)
+	Booklet (right binding)	Sách nhỏ (đóng gáy phải)
+	{n} Pages Per Sheet	{n} Trang Mỗi Tờ
+	Cancellation could not be confirmed here. The printer driver may still be processing the job. If it appears in the system's print queue, cancel it there.	Không xác nhận được việc hủy ở đây. Trình điều khiển máy in có thể vẫn đang xử lý lệnh in. Nếu lệnh in còn trong hàng đợi in của hệ thống, hãy hủy ở đó.
+	Printing cancelled. Nothing was sent to the printer.	Đã hủy in. Không có gì được gửi tới máy in.
+	The document or selection changed. Check again to continue.	Tài liệu hoặc vùng chọn đã thay đổi. Hãy kiểm tra lại để tiếp tục.
+	Check Again	Kiểm tra Lại
+	Not in Dictionary	Không có trong Từ điển
+	Suggestions	Gợi ý
+	Change…	Thay đổi…
+	Add to AutoCorrect	Thêm vào Tự Sửa
+	AutoCorrect Options…	Tùy chọn Tự Sửa…
+	More options	Tùy chọn khác
+	Ignore Once	Bỏ qua Một lần
+	Change to:	Đổi thành:
+	Updates are off in this window: WordCraft was started with another program's AppImage settings. Start WordCraft from its own menu entry to update it.	Cập nhật bị tắt trong cửa sổ này: Vwrite được khởi động với thiết lập AppImage của chương trình khác. Hãy mở Vwrite từ mục menu của chính nó.
+	Update check is not supported in the web browser.	Không hỗ trợ kiểm tra cập nhật trong trình duyệt web.
+	A window for “{name}” could not be opened, so that document has no window.	Không mở được cửa sổ cho “{name}”, nên tài liệu đó không có cửa sổ.
+	Saved. Edits in the formatted view meant writing the Markdown out again, so its own layout wasn't kept.	Đã lưu. Chỉnh sửa trong chế độ xem định dạng buộc phải ghi lại Markdown, nên bố cục gốc của tệp không được giữ.
+	Removed {name} from the recent list	Đã xóa {name} khỏi danh sách gần đây
+	Removed {count} documents from the recent list	Đã xóa {count} tài liệu khỏi danh sách gần đây
+	Couldn't save {name}, so it is still open and nothing was lost: {error}	Không lưu được {name}, nên tài liệu vẫn mở và không mất gì: {error}
+	Could not save the preferences: {error}	Không lưu được tùy chọn: {error}
+	View and edit the document's custom properties.	Xem và sửa các thuộc tính tùy chỉnh của tài liệu.
+	Text cursor	Con trỏ văn bản
+	Context Menu	Menu Ngữ cảnh
+	Equation options	Tùy chọn phương trình
+	Equation frame	Khung phương trình
+	Table gridlines	Đường lưới bảng
+	Current Document	Tài liệu Hiện tại
+	Inserted	Đã chèn
+	Exit Focus	Thoát Tập trung
+	Exit Focus (Esc)	Thoát Tập trung (Esc)
+	Comment edits paused. Reopen the comment with the draft.	Đã tạm dừng sửa chú thích. Hãy mở lại chú thích có bản nháp.
+	Status count	Bộ đếm trạng thái
+	{language} (dictionary unreadable)	{language} (không đọc được từ điển)
+	Shown in substitute fonts. Click for details.	Đang hiển thị bằng phông thay thế. Nhấp để xem chi tiết.
+	Missing fonts	Phông bị thiếu
+	Not installed — shown as	Chưa cài — hiển thị bằng
+	Get the Missing Fonts…	Tải các Phông còn thiếu…
+	Text Size	Cỡ chữ
+	set your name in File › Options	đặt tên của bạn trong Tệp › Tùy chọn
+	Use a key combination with Ctrl, Alt or a function key.	Hãy dùng tổ hợp phím có Ctrl, Alt hoặc phím chức năng.
+	Bullet character	Ký tự dấu đầu dòng
+	Symbol…	Ký hiệu…
+	Chart types	Loại biểu đồ
+	Chart data	Dữ liệu biểu đồ
+	{status} (not compared: {items})	{status} (không so sánh: {items})
+	Automatically add words to list (First Letter)	Tự động thêm từ vào danh sách (Chữ Đầu)
+	Automatically add words to list (INitial CAps)	Tự động thêm từ vào danh sách (HAi CHữ hoa đầu)
+	*Bold* and _italic_ as real formatting	*Đậm* và _nghiêng_ thành định dạng thật
+	Add a period with double-space	Thêm dấu chấm khi gõ hai dấu cách
+	Built-in Heading styles	Kiểu Đề mục dựng sẵn
+	Automatically as you type	Tự động khi bạn gõ
+	Set left- and first-indent with tabs and backspaces	Đặt thụt lề trái và thụt dòng đầu bằng Tab và Backspace
+	Show {row}	Hiện {row}
+	Shape color	Màu hình
+	Style Color	Màu Kiểu
+	Pick a template on the desktop app	Chọn mẫu trên ứng dụng máy tính
+	Template	Mẫu
+	Zoom to	Thu phóng tới
+	Hidden text is not shown unless you display it.	Văn bản ẩn không hiển thị trừ khi bạn bật hiển thị.
+	Property names are 1–{max} characters.	Tên thuộc tính dài 1–{max} ký tự.
+	Property values are at most {max} bytes.	Giá trị thuộc tính tối đa {max} byte.
+	Only text properties can be changed.	Chỉ sửa được thuộc tính văn bản.
+	Select a property to change.	Chọn một thuộc tính để sửa.
+	Custom Properties	Thuộc tính Tùy chỉnh
+	This document has no custom properties.	Tài liệu này không có thuộc tính tùy chỉnh.
+	Text properties only: Word's number, date and yes-no types aren't offered.	Chỉ thuộc tính văn bản: không hỗ trợ kiểu số, ngày và có/không của Word.
+	Preferred width	Chiều rộng ưu tiên
+	Indent from left	Thụt lề từ trái
+	Text wrapping	Ngắt dòng văn bản
+	Around	Xung quanh
+	Table direction	Hướng bảng
+	Specify height	Chỉ định chiều cao
+	Row height is	Chiều cao hàng là
+	Bookmarks	Dấu trang
+	<<Selection in document>>	<<Vùng chọn trong tài liệu>>
+	That place is no longer in the document.	Vị trí đó không còn trong tài liệu.
+	Stop recording first	Hãy dừng ghi trước
+	Stop Recording	Dừng Ghi
+	Record…	Ghi…
+	Macro name:	Tên macro:
+	There are no macros yet. Record one to add it here.	Chưa có macro nào. Hãy ghi một macro để thêm vào đây.
+	Recipients	Người nhận
+	{field}, record {n}	{field}, bản ghi {n}
+	Order	Thứ tự
+	Sheets	Trang tính
+	Records	Bản ghi
+	Address part	Phần địa chỉ
+	Address parts	Các phần địa chỉ
+	Discard the recovery copy of {name}?	Bỏ bản khôi phục của {name}?
+	Discard recovery copy	Bỏ bản khôi phục
+	This cannot be undone. Your original file stays unchanged.	Không thể hoàn tác. Tệp gốc của bạn vẫn giữ nguyên.
+	Number of columns	Số cột
+	Number of rows	Số hàng
+	Field codes	Mã trường
+	Field Code	Mã Trường
+	Put the caret in a table first.	Hãy đặt con trỏ vào một bảng trước.
+	Table styles are edited from Table Design.	Kiểu bảng được sửa trong Thiết kế Bảng.
+	Default format saved.	Đã lưu định dạng mặc định.
+	Default (field language)	Mặc định (ngôn ngữ của trường)
+	The number must be a divisor of {max}.	Số phải là ước số của {max}.
+	Separate text with	Phân tách văn bản bằng
+	Mark the whole document as:	Đánh dấu toàn bộ tài liệu là:
+	Apply to the whole document	Áp dụng cho toàn bộ tài liệu
+	Nothing of this type in the document.	Tài liệu không có mục nào thuộc loại này.
+	Cross-reference text:	Văn bản tham chiếu chéo:
+	Bookmark:	Dấu trang:
+	Corporate Author	Tác giả Tổ chức
+	Reopen this comment to recover its draft.	Mở lại chú thích này để khôi phục bản nháp.
+	The comment was removed. Its draft could not be saved.	Chú thích đã bị xóa. Không lưu được bản nháp của nó.
+	This comment is resolved. Reopen it to save the draft.	Chú thích này đã được giải quyết. Hãy mở lại để lưu bản nháp.
+	Task Panes	Ngăn Tác vụ
+	Navigation views	Chế độ xem điều hướng
+	{page} of {pages}	{page} của {pages}
+	The preview could not be drawn	Không vẽ được bản xem trước
+	Set the colors in the Text Pane to use custom colors.	Đặt màu trong Ngăn Văn bản để dùng màu tùy chỉnh.
+	Type a size in any unit, such as 3 cm or 300 px.	Nhập kích thước theo đơn vị bất kỳ, ví dụ 3 cm hoặc 300 px.
+	Style Sets	Bộ Kiểu
+	Define New Bullet…	Xác định Dấu đầu dòng Mới…
+	Change to Level {n}	Đổi sang Cấp {n}
+	Paragraph\nTools	Công cụ\nĐoạn văn
+	Paragraph Tools	Công cụ Đoạn văn
+	Fit\nOne Page	Vừa\nMột Trang
+	Before	Trước
+	After	Sau
+	Record	Ghi
+	Frames and effects	Khung và hiệu ứng
+	Picture border	Viền ảnh
+	Provider	Nhà cung cấp
+	Citation Provider	Nhà cung cấp Trích dẫn
+	Delete All Comments in Document	Xóa Mọi Chú thích trong Tài liệu
+	Delete All Resolved Comments	Xóa Mọi Chú thích Đã giải quyết
+	Accept and Move to Next	Chấp nhận và Chuyển sang Tiếp
+	Accept All Changes and Stop Tracking	Chấp nhận Mọi Thay đổi và Dừng Theo dõi
+	Reject and Move to Next	Từ chối và Chuyển sang Tiếp
+	Reject All Changes and Stop Tracking	Từ chối Mọi Thay đổi và Dừng Theo dõi
+	Check for\nUpdates…	Kiểm tra\nCập nhật…
+	Sepia	Nâu đỏ
+	Inverse	Đảo màu
+	Page color	Màu trang
+	Close\nOutline View	Đóng\nDạng xem Dàn bài
+	Copies:	Số bản:
+	Page Setup	Thiết lập Trang
+	Previous page	Trang trước
+	Next page	Trang sau

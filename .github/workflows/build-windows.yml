@@ -1,0 +1,111 @@
+name: Build Vwrite (Windows x64 portable)
+
+on:
+  push:
+    branches: [vwrite]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      WORDCRAFT_BUILD_CHANNEL: stable
+      WORDCRAFT_REQUIRE_WINRES: "1"
+      # Static C runtime: no Visual C++ redistributable needed (as upstream's package.ps1).
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-C target-feature=+crt-static"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the pinned craft-i18n commit
+        id: pin
+        shell: bash
+        run: echo "rev=$(tr -d '[:space:]' < craft-i18n.rev)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out craft-i18n (interface catalogs and language data)
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-i18n
+          ref: ${{ steps.pin.outputs.rev }}
+          path: craft-i18n
+          persist-credentials: false
+
+      - name: Check out craft-fonts (as upstream release builds)
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: b076417b5880bd4154bd22f00695b1d28c6bea83
+          path: craft-fonts
+          persist-credentials: false
+
+      - name: Keep only the Vietnamese interface, add Vwrite's translations
+        shell: bash
+        run: |
+          python tools/vwrite_i18n.py craft-i18n
+          echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
+          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
+          echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
+          echo "WORDCRAFT_BUILD_SHA=$GITHUB_SHA" >> "$GITHUB_ENV"
+          echo "WORDCRAFT_BUILD_DATE=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: vwrite-windows-x64
+
+      - name: Build
+        run: cargo build --release --locked -p wordcraft --target x86_64-pc-windows-msvc
+
+      - name: Package the portable zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Bin = 'target\x86_64-pc-windows-msvc\release'
+          $Portable = Join-Path $env:RUNNER_TEMP 'Vwrite'
+          New-Item -ItemType Directory -Force -Path $Portable | Out-Null
+          Copy-Item (Join-Path $Bin 'wordcraft.exe') (Join-Path $Portable 'Vwrite.exe')
+          foreach ($f in 'README.md', 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE', 'ATTRIBUTION.md') {
+            if (Test-Path $f) { Copy-Item $f $Portable }
+          }
+          foreach ($ofl in Get-ChildItem -Path (Join-Path $env:CRAFT_FONTS_DIR 'fonts\*\OFL.txt') -ErrorAction SilentlyContinue) {
+            Copy-Item $ofl.FullName (Join-Path $Portable "OFL-$($ofl.Directory.Name).txt")
+          }
+          Compress-Archive -Path $Portable -DestinationPath 'Vwrite-windows-x64-portable.zip' -Force
+          Get-ChildItem $Portable | Format-Table Name, Length
+          Get-Item 'Vwrite-windows-x64-portable.zip' | Format-Table Name, Length
+
+      - name: Upload the artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vwrite-windows-x64-portable
+          path: Vwrite-windows-x64-portable.zip
+          if-no-files-found: error
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: vwrite-v0.1.0
+          name: Vwrite 0.1.0
+          target_commitish: vwrite
+          make_latest: true
+          files: Vwrite-windows-x64-portable.zip
+          body: |
+            Vwrite 0.1.0 — trình soạn thảo văn bản giao diện tiếng Việt (bản dựng Windows x64 portable).
+
+            Tải `Vwrite-windows-x64-portable.zip`, giải nén và chạy `Vwrite.exe`. Bản dựng chưa ký số:
+            nếu Windows SmartScreen cảnh báo, chọn "Thông tin thêm" › "Vẫn chạy".
+
+            Vwrite là phiên bản sửa đổi của WordCraft (ArtCraft Team và cộng tác viên), giấy phép MIT OR Apache-2.0.
