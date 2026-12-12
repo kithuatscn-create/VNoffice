@@ -44,7 +44,7 @@ const WORD_MIME_TYPES: &[&str] = &[
 #[cfg(any(unix, windows, test))]
 pub fn identity() -> AppIdentity {
     AppIdentity {
-        registered_name: "WordCraft".to_string(),
+        registered_name: "Vwrite".to_string(),
         desktop_id: DESKTOP_ID.to_string(),
         mime_types: WORD_MIME_TYPES.iter().map(|t| (*t).to_string()).collect(),
     }

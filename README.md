@@ -26,6 +26,10 @@ Team và các cộng tác viên (MIT OR Apache-2.0). Thay đổi so với bản 
   còn thiếu trong `i18n/vi/`.
 - Trang **Tệp › In** bố cục giống Microsoft Word: nút In lớn cạnh ô Số bản, mục Máy in, các thẻ
   Cài đặt, liên kết Thiết lập Trang, xem trước có điều hướng trang và thu phóng.
+- Thanh công cụ (ribbon), thanh tiêu đề và thanh trạng thái sắp xếp theo Microsoft Word 365 (biểu tượng
+  riêng của ứng dụng, không dùng hình ảnh của Microsoft).
+- Phông chữ mặc định Times New Roman cỡ 12 (phông của Windows; nơi không có thì dùng Liberation Serif đi kèm,
+  cùng kích thước chữ, giấy phép OFL).
 - Bản dựng Windows x64 portable tự động bằng GitHub Actions (`.github/workflows/build-windows.yml`).
 
 Vwrite is not an ArtCraft product and is not endorsed by the ArtCraft Team.

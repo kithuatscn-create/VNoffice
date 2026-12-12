@@ -32,14 +32,9 @@ use crate::WordApp;
 /// Fills the shell's title slot: the title bar, and what its title and Close report.
 pub(crate) fn show(ui: &mut Ui, _cx: &mut BodyCx<'_>, app: &mut WordApp) {
     let title = if app.has_document() {
-        let state = if app.session.dirty {
-            tl!("Edited")
-        } else if app.session.path.is_some() {
-            tl!("Saved")
-        } else {
-            tl!("Not saved")
-        };
-        Title::new(format!("{} — {state}", craft::i18n::file_name(&app.title_stem(), super::interface_direction())))
+        // Vwrite: as Word's title bar, "Tài liệu1 - Vwrite".
+        let app_name = crate::os_window::name_for(crate::os_window::identity());
+        Title::new(format!("{} - {app_name}", craft::i18n::file_name(&app.title_stem(), super::interface_direction())))
             .action(tl!("Rename Document").to_string())
     } else {
         // No document open (#1129): the app's name alone.

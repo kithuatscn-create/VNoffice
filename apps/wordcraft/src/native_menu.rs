@@ -4,7 +4,7 @@ use craft::menu::{CommandRef, Gate, Item, ItemRole, Layout, LayoutOptions, Menu,
 use serde_json::json;
 use wordcraft_ui_egui::{WordApp, i18n};
 
-const APP_NAME: &str = "WordCraft";
+const APP_NAME: &str = "Vwrite";
 const ABOUT: &str = "About WordCraft";
 const QUIT: &str = "Quit WordCraft";
 

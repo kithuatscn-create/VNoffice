@@ -40,6 +40,12 @@ pub(super) static BUNDLED: &[&[u8]] = &[
     include_bytes!("../../../../assets/fonts/Inter-Italic.ttf"),
     include_bytes!("../../../../assets/fonts/Inter-BoldItalic.ttf"),
     include_bytes!("../../../../assets/fonts/JetBrainsMono-Regular.ttf"),
+    // Vwrite: Liberation Serif (OFL), metric-compatible with Times New Roman, the default font, so a
+    // document draws and paginates the same where Times New Roman is not installed.
+    include_bytes!("../../../../assets/fonts/LiberationSerif-Regular.ttf"),
+    include_bytes!("../../../../assets/fonts/LiberationSerif-Bold.ttf"),
+    include_bytes!("../../../../assets/fonts/LiberationSerif-Italic.ttf"),
+    include_bytes!("../../../../assets/fonts/LiberationSerif-BoldItalic.ttf"),
 ];
 
 #[derive(Clone)]

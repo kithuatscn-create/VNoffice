@@ -298,3 +298,62 @@
 	Page Setup	Thiết lập Trang
 	Previous page	Trang trước
 	Next page	Trang sau
+# Vwrite 0.2.0: Microsoft Word 365 (Vietnamese) wording for the ribbon, styles and status bar.
+	Layout	Bố cục
+	Paragraph	Đoạn văn
+	Heading 1	Đầu đề 1
+	Heading 2	Đầu đề 2
+	Heading 3	Đầu đề 3
+	Heading 4	Đầu đề 4
+	Heading 5	Đầu đề 5
+	Heading 6	Đầu đề 6
+	Heading 7	Đầu đề 7
+	Heading 8	Đầu đề 8
+	Heading 9	Đầu đề 9
+	No Spacing	Không Giãn cách
+	Document1	Tài liệu1
+	Page {page} of {pages}	Trang {page} / {pages}
+	{words} words	{words} từ
+	{selected} of {words} words	{selected} trên {words} từ
+	Format Painter	Định dạng Mẫu
+	Change Case	Đổi kiểu chữ
+	Clear All Formatting	Xóa Tất cả Định dạng
+	Increase Font Size	Tăng Cỡ Phông
+	Decrease Font Size	Giảm Cỡ Phông
+	Bold	Đậm
+	Italic	Nghiêng
+	Underline	Gạch dưới
+	Strikethrough	Gạch ngang chữ
+	Subscript	Chỉ số dưới
+	Superscript	Chỉ số trên
+	Text Effects and Typography	Hiệu ứng Văn bản và Kiểu chữ
+	Text Highlight Color	Màu Tô sáng Văn bản
+	Font Color	Màu Phông
+	Font Size	Cỡ Phông
+	Multilevel List	Danh sách Đa cấp
+	Decrease Indent	Giảm Mức Thụt lề
+	Increase Indent	Tăng Mức Thụt lề
+	Center	Căn giữa
+	Line and Paragraph Spacing	Giãn cách Dòng và Đoạn
+	Dictate	Đọc chính tả
+	Editor	Trình soạn thảo
+	Comments	Chú thích
+	Comment	Chú thích
+	Illustrations	Minh họa
+	Shapes	Hình dạng
+	Links	Nối kết
+	Link	Nối kết
+	Symbols	Ký hiệu
+	Orientation	Hướng
+	Size	Kích cỡ
+	Line Numbers	Số Dòng
+	Proofing	Soát lỗi
+	Views	Dạng xem
+	Focus	Tiêu điểm
+	Read Mode	Chế độ Đọc
+	Print Layout	Bố trí In
+	Web Layout	Bố trí Web
+	Footnotes	Chú thích cuối trang
+	Search	Tìm kiếm
+	Language	Ngôn ngữ
+	Help	Trợ giúp

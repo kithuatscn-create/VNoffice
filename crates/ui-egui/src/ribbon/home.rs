@@ -172,7 +172,7 @@ fn format_painter_button(ui: &mut Ui, app: &mut WordApp) {
     let armed = app.session.painter.is_some();
     let mut button = Button::command(CommandRef::with_params("edit.formatPainter", json!({})))
         .icon(IconId::new("painter"))
-        .label(tl!("Format").to_string())
+        .label(tl!("Format Painter").to_string())
         .tooltip(tl!("Format Painter").to_string())
         .selected(sticky);
     if armed && !sticky {
@@ -350,7 +350,8 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                                 .show(ui);
                         }
                     });
-                    for (icon, tip, id) in [("clear", "Clear All Formatting", "format.clear"), ("phonetic", "Phonetic Guide", "format.phonetic")] {
+                    // Vwrite: as Word in Vietnamese, no Phonetic Guide (an East Asian control); it stays in Search.
+                    for (icon, tip, id) in [("clear", "Clear All Formatting", "format.clear")] {
                         IconButton::command(crate::icons::spec(icon), CommandRef::new(id))
                             .label(tl!(tip).to_string())
                             .tooltip(tl!(tip).to_string())
@@ -378,7 +379,6 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                         ("strike", "Strikethrough", "format.strikethrough", flag("strike")),
                         ("subscript", "Subscript", "format.subscript", flag("subscript")),
                         ("superscript", "Superscript", "format.superscript", flag("superscript")),
-                        ("charborder", "Character Border", "format.border", flag("border")),
                     ] {
                         ToggleButton::command(CommandRef::new(id))
                             .icon(crate::icons::spec(icon))
@@ -387,10 +387,9 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                             .tooltip(tl!(tip).to_string())
                             .show(ui);
                     }
-                    IconButton::command(crate::icons::spec("enclose"), CommandRef::new("format.enclose"))
-                        .label(tl!("Enclose Characters").to_string())
-                        .tooltip(tl!("Enclose Characters").to_string())
-                        .show(ui);
+                    // Vwrite: Word's Font group in Vietnamese has no Character Border or Enclose Characters (East Asian
+                    // controls): a separator, then Text Effects, Highlight and Font Color, as Word lays them out.
+                    Divider::vertical().show(ui);
                     let face = Button::new(tl!("Text Effects and Typography").to_string())
                         .icon(crate::icons::spec("effects"))
                         .tooltip(tl!("Text Effects and Typography").to_string());
@@ -405,7 +404,7 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
         let rp = app.session.doc.para_at(&app.session.sel.focus).map(|_| wordcraft_engine::cmd::para::selection_para(&app.session));
         let lists = wordcraft_engine::cmd::para::list_buttons(&app.session.doc, rp.as_ref().and_then(|r| r.numbering));
         // Alignment is shown as it reads on the page, so Left and Right swap in a right-to-left paragraph.
-        let (align, rtl) = rp.as_ref().map_or((Align::Left, false), |r| (r.align.visual(r.bidi), r.bidi));
+        let (align, _rtl) = rp.as_ref().map_or((Align::Left, false), |r| (r.align.visual(r.bidi), r.bidi));
         let marks = app.session.view.marks;
         icon_only(ui, |ui| {
             centred_two_rows(ui, |ui, at| {
@@ -500,8 +499,6 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                         ("alignCenter", "Center", "para.alignCenter", align == Align::Center),
                         ("alignRight", "Align Right", "para.alignRight", align == Align::Right),
                         ("justify", "Justify", "para.justify", align == Align::Justify),
-                        ("textLtr", "Left-to-Right Text Direction", "para.ltr", !rtl),
-                        ("textRtl", "Right-to-Left Text Direction", "para.rtl", rtl),
                     ] {
                         ToggleButton::command(CommandRef::new(id))
                             .icon(crate::icons::spec(icon))
@@ -554,39 +551,6 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             });
         });
     });
-    // Advanced paragraph tools (#5043): conversions and cleanup over the selection, or the
-    // whole document with Ctrl+A first (the commands take `scope: "all"` for that as well).
-    row.group(ribbon_group("paragraphTools", "Paragraph Tools", "pilcrow", None), |ui| {
-        let face = Button::new(tl!("Paragraph\nTools").to_string())
-            .icon(crate::icons::spec("pilcrow"))
-            .tooltip(tl!("Paragraph Tools").to_string())
-            .arrangement(Arrangement::Stacked);
-        menu_button(ui, face, tl!("Paragraph Tools").to_string(), None, |ui, _| {
-            let run = |ui: &mut Ui, label: &str, id: &str, params: Value| {
-                MenuItem::command(CommandRef::with_params(id, params)).label(tl!(label).to_string()).show(ui);
-            };
-            run(ui, "Split Lines into Paragraphs", "para.convertBreaks", json!({}));
-            run(ui, "Add Blank Paragraphs Between", "para.blankBetween", json!({}));
-            run(ui, "Separate Paragraphs", "para.separateParagraphs", json!({}));
-            Divider::horizontal().show(ui);
-            run(ui, "Delete Blank Paragraphs", "para.removeBlank", json!({}));
-            run(ui, "Remove Leading Spaces", "para.trimLeadingSpaces", json!({}));
-            run(ui, "Remove Extra Spaces", "para.removeExtraSpaces", json!({}));
-            Divider::horizontal().show(ui);
-            run(ui, "Indent Leading Spaces", "para.spacesToIndent", json!({}));
-            run(ui, "Indents to Leading Spaces", "para.indentToSpaces", json!({}));
-            run(ui, "Join Lines", "para.removeLineBreaks", json!({}));
-            Divider::horizontal().show(ui);
-            // The whole document, not just the selection.
-            for (l, id) in [
-                ("Delete Blank Paragraphs in the Whole Document", "para.removeBlank"),
-                ("Remove Leading Spaces in the Whole Document", "para.trimLeadingSpaces"),
-                ("Remove Extra Spaces in the Whole Document", "para.removeExtraSpaces"),
-            ] {
-                run(ui, l, id, json!({"scope": "all"}));
-            }
-        });
-    });
     row.group(ribbon_group("styles", "Styles", "styles", Some("styles.pane")), |ui| {
         super::galleries::styles(ui, app, st.get("style").and_then(Value::as_str));
     });
@@ -629,6 +593,44 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             .label(tl!("Editor").to_string())
             .arrangement(Arrangement::Stacked)
             .show(ui);
+    });
+}
+
+
+/// Paragraph Tools (#5043), which Word has no group for: Vwrite shows it at the end of the Layout tab.
+/// Conversions and cleanup over the selection, or the whole document with Ctrl+A first (the commands
+/// take `scope: "all"` for that as well).
+pub(super) fn paragraph_tools(row: &mut RibbonRow<'_>, _app: &mut WordApp) {
+    row.group(ribbon_group("paragraphTools", "Paragraph Tools", "pilcrow", None), |ui| {
+        let face = Button::new(tl!("Paragraph\nTools").to_string())
+            .icon(crate::icons::spec("pilcrow"))
+            .tooltip(tl!("Paragraph Tools").to_string())
+            .arrangement(Arrangement::Stacked);
+        menu_button(ui, face, tl!("Paragraph Tools").to_string(), None, |ui, _| {
+            let run = |ui: &mut Ui, label: &str, id: &str, params: Value| {
+                MenuItem::command(CommandRef::with_params(id, params)).label(tl!(label).to_string()).show(ui);
+            };
+            run(ui, "Split Lines into Paragraphs", "para.convertBreaks", json!({}));
+            run(ui, "Add Blank Paragraphs Between", "para.blankBetween", json!({}));
+            run(ui, "Separate Paragraphs", "para.separateParagraphs", json!({}));
+            Divider::horizontal().show(ui);
+            run(ui, "Delete Blank Paragraphs", "para.removeBlank", json!({}));
+            run(ui, "Remove Leading Spaces", "para.trimLeadingSpaces", json!({}));
+            run(ui, "Remove Extra Spaces", "para.removeExtraSpaces", json!({}));
+            Divider::horizontal().show(ui);
+            run(ui, "Indent Leading Spaces", "para.spacesToIndent", json!({}));
+            run(ui, "Indents to Leading Spaces", "para.indentToSpaces", json!({}));
+            run(ui, "Join Lines", "para.removeLineBreaks", json!({}));
+            Divider::horizontal().show(ui);
+            // The whole document, not just the selection.
+            for (l, id) in [
+                ("Delete Blank Paragraphs in the Whole Document", "para.removeBlank"),
+                ("Remove Leading Spaces in the Whole Document", "para.trimLeadingSpaces"),
+                ("Remove Extra Spaces in the Whole Document", "para.removeExtraSpaces"),
+            ] {
+                run(ui, l, id, json!({"scope": "all"}));
+            }
+        });
     });
 }
 

@@ -50,7 +50,7 @@ fn main() {
     res.set_icon(build_channel::windows_icon_path(nightly))
         .set("ProductName", if nightly { "Vwrite Nightly" } else { "Vwrite" })
         .set("FileDescription", if nightly { "Vwrite Nightly word processor" } else { "Vwrite word processor" })
-        .set("CompanyName", "Vwrite contributors")
+        .set("CompanyName", "VNoffice")
         .set("LegalCopyright", "Copyright (c) the WordCraft authors and the Vwrite contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "Vwrite.exe")
         .set("InternalName", "wordcraft");

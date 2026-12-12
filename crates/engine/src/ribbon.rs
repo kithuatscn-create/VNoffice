@@ -87,7 +87,12 @@ fn reserved(name: &str) -> bool {
 }
 
 fn default_tabs() -> Vec<TabEntry> {
-    TABS.iter().skip(1).map(|t| TabEntry { name: (*t).to_string(), custom: false, hidden: false, groups: Vec::new() }).collect()
+    // Vwrite: as in Microsoft Word, Developer starts hidden (File › Options › Customize Ribbon shows it), and so does
+    // Citations, which Word has no tab for.
+    TABS.iter()
+        .skip(1)
+        .map(|t| TabEntry { name: (*t).to_string(), custom: false, hidden: matches!(*t, "Developer" | "Citations"), groups: Vec::new() })
+        .collect()
 }
 
 /// `base`, or `base 2`, `base 3`… whichever `taken` doesn't have yet.

@@ -72,6 +72,9 @@ pub fn about_info() -> AboutInfo {
     about_info_for(crate::os_window::identity(), option_env!("WORDCRAFT_BUILD_SHA"))
 }
 
+/// Vwrite's release number (the GitHub release `vwrite-v…`), shown in About.
+pub const VWRITE_VERSION: &str = "0.2.0";
+
 /// The About tab's three lines for `identity`: (name, blurb, version line). A Nightly window's
 /// are English only: they are not one of the stable catalogs' strings.
 fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>) -> (String, String, String) {
@@ -88,7 +91,8 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>) 
         crate::os_window::LaunchIdentity::Stable => {
             let build = commit.map(|s| s.get(..8).unwrap_or(s)).unwrap_or(tl!("development build"));
             // The dialog's own "Version {version}" words the line, so this is the number and the build only.
-            let version = crate::i18n::fmt(tl!("{version} ({build})"), &[("version", env!("CARGO_PKG_VERSION")), ("build", build)]);
+            // Vwrite's own version number, not the upstream WordCraft crate version it is built from.
+            let version = crate::i18n::fmt(tl!("{version} ({build})"), &[("version", VWRITE_VERSION), ("build", build)]);
             (
                 tl!("Vwrite").to_string(),
                 tl!("A free, open-source word processor with a Vietnamese interface.\nVwrite is a modified version of WordCraft by the ArtCraft Team and contributors.")

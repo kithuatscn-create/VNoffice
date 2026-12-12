@@ -340,7 +340,7 @@ pub fn tc<'a>(context: &str, s: &'a str) -> &'a str {
 /// [`tc`] in a given language.
 pub fn trc<'a>(lang: Lang, context: &str, s: &'a str) -> &'a str {
     let s = display_source(s);
-    lang.i18n().tc(lang.lang, context, s)
+    vwrite_brand(lang.i18n().tc(lang.lang, context, s))
 }
 
 /// `s`'s translation for `context` in the current language, with no fallback to the plain row
@@ -355,7 +355,26 @@ pub fn get<'a>(context: &str, s: &'a str) -> Option<&'a str> {
 /// `s` in `lang`; strings without a translation come back unchanged.
 pub fn tr(lang: Lang, s: &str) -> &str {
     let s = display_source(s);
-    lang.i18n().t(lang.lang, s)
+    vwrite_brand(lang.i18n().t(lang.lang, s))
+}
+
+/// Vwrite: an interface string that still names WordCraft (one with no Vietnamese row yet) names Vwrite instead,
+/// except the licence and attribution lines, which must keep the upstream name.
+fn vwrite_brand(s: &str) -> &str {
+    const KEEP: [&str; 5] = ["Based on WordCraft", "modified version of WordCraft", "WordCraft contributors", "WordCraft authors", "Dựa trên WordCraft"];
+    if !s.contains("WordCraft") || KEEP.iter().any(|k| s.contains(k)) {
+        return s;
+    }
+    static BRANDED: std::sync::LazyLock<std::sync::Mutex<std::collections::HashMap<String, &'static str>>> =
+        std::sync::LazyLock::new(|| std::sync::Mutex::new(std::collections::HashMap::new()));
+    let mut kept = BRANDED.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    if let Some(done) = kept.get(s) {
+        return *done;
+    }
+    // A few dozen strings at most, each kept once for the life of the process.
+    let done: &'static str = Box::leak(s.replace("WordCraft", "Vwrite").into_boxed_str());
+    kept.insert(s.to_owned(), done);
+    done
 }
 
 /// A style's name as the interface shows it: built-in styles (`Normal`, `Heading 2`, `TOC 3`) in
@@ -435,7 +454,7 @@ pub(crate) fn embedded_host(ctx: &egui::Context) {
 
 #[cfg(test)]
 fn install_test_host(ctx: &egui::Context, i18n: std::sync::Arc<I18n>, lang: craft::i18n::Lang) {
-    craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft", name: "WordCraft", version: "0" }).i18n(i18n).lang(lang).install(ctx);
+    craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft", name: "Vwrite", version: "0" }).i18n(i18n).lang(lang).install(ctx);
 }
 
 /// For a test that needs the embedded catalogs: `false`, with a note, when none were embedded

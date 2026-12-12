@@ -88,19 +88,6 @@ pub(super) fn layout(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             let dir = wordcraft_engine::cmd::page::text_direction_at(&app.session);
             let stacked =
                 |label: &'static str, icon: &'static str| Button::new(tl!(label)).icon(crate::icons::spec(icon)).arrangement(Arrangement::Stacked);
-            menu_button(ui, stacked("Text\nDirection", "textDirection"), tl!("Text Direction"), Some("layout.textDirection"), |ui, _| {
-                use wordcraft_doc::props::TextDirection;
-                for (label, d) in [
-                    ("Horizontal", TextDirection::Horizontal),
-                    ("Rotate all text 90°", TextDirection::Down),
-                    ("Rotate all text 270°", TextDirection::Up),
-                ] {
-                    MenuItem::command(CommandRef::with_params("layout.textDirection", json!({"value": d.ooxml()})))
-                        .label(tl!(label))
-                        .radio_mark(dir == d)
-                        .show(ui);
-                }
-            });
             menu_button(ui, stacked("Margins", "margins"), tl!("Margins"), Some("layout.margins"), |ui, _| margins_items(ui, app));
             menu_button(ui, stacked("Orientation", "orientation"), tl!("Orientation"), Some("layout.orientation"), |ui, _| {
                 orientation_items(ui, app)
@@ -149,6 +136,21 @@ pub(super) fn layout(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                         .label(tl!("Hyphenation Options…"))
                         .show(ui);
                 });
+            });
+            // Vwrite: Word's order first (Margins, Orientation, Size, Columns, Breaks, Line Numbers, Hyphenation),
+            // then Vwrite's extras.
+            menu_button(ui, stacked("Text\nDirection", "textDirection"), tl!("Text Direction"), Some("layout.textDirection"), |ui, _| {
+                use wordcraft_doc::props::TextDirection;
+                for (label, d) in [
+                    ("Horizontal", TextDirection::Horizontal),
+                    ("Rotate all text 90°", TextDirection::Down),
+                    ("Rotate all text 270°", TextDirection::Up),
+                ] {
+                    MenuItem::command(CommandRef::with_params("layout.textDirection", json!({"value": d.ooxml()})))
+                        .label(tl!(label))
+                        .radio_mark(dir == d)
+                        .show(ui);
+                }
             });
             Button::command(CommandRef::new("layout.fitOnePage"))
                 .label(tl!("Fit\nOne Page"))
@@ -236,5 +238,6 @@ pub(super) fn layout(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 rotate_menu(ui);
             });
         });
-    });
+    });    // Vwrite: Paragraph Tools (no Word equivalent), moved here from Home so Home matches Word.
+    super::home::paragraph_tools(row, app);
 }

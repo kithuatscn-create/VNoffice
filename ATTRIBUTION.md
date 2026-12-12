@@ -40,6 +40,11 @@ The UI icons are SVG files in `crates/ui-egui/icons/`, one row each below. Gener
 | `assets/fonts/Inter-SemiBold.ttf` | Rasmus Andersson / The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) | Open-source typeface (Latin UI/document font, carried over from DesignCraft) |
 | `assets/fonts/JetBrainsMono-Regular.ttf` | The JetBrains Mono Project Authors | https://github.com/JetBrains/JetBrainsMono | OFL-1.1 (`assets/fonts/OFL-JetBrainsMono.txt`) | Open-source typeface (Latin UI/document font, carried over from DesignCraft) |
 | `assets/fonts/OFL-Inter.txt` | (licence text) | upstream project | — |  |
+| `assets/fonts/LiberationSerif-Regular.ttf` | Red Hat, Inc. / Google (Liberation Fonts) | https://github.com/liberationfonts/liberation-fonts (2.1.5 release, unmodified) | OFL-1.1 (`assets/fonts/OFL-LiberationSerif.txt`) | Vwrite: metric-compatible stand-in for Times New Roman, the default document font, where it is not installed |
+| `assets/fonts/LiberationSerif-Bold.ttf` | Red Hat, Inc. / Google (Liberation Fonts) | https://github.com/liberationfonts/liberation-fonts (2.1.5 release, unmodified) | OFL-1.1 (`assets/fonts/OFL-LiberationSerif.txt`) | Vwrite: metric-compatible stand-in for Times New Roman, the default document font, where it is not installed |
+| `assets/fonts/LiberationSerif-Italic.ttf` | Red Hat, Inc. / Google (Liberation Fonts) | https://github.com/liberationfonts/liberation-fonts (2.1.5 release, unmodified) | OFL-1.1 (`assets/fonts/OFL-LiberationSerif.txt`) | Vwrite: metric-compatible stand-in for Times New Roman, the default document font, where it is not installed |
+| `assets/fonts/LiberationSerif-BoldItalic.ttf` | Red Hat, Inc. / Google (Liberation Fonts) | https://github.com/liberationfonts/liberation-fonts (2.1.5 release, unmodified) | OFL-1.1 (`assets/fonts/OFL-LiberationSerif.txt`) | Vwrite: metric-compatible stand-in for Times New Roman, the default document font, where it is not installed |
+| `assets/fonts/OFL-LiberationSerif.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-JetBrainsMono.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-SourceSans3.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-SourceSerif4.txt` | (licence text) | upstream project | — |  |

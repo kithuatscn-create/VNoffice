@@ -513,10 +513,11 @@ impl Default for StyleSheet {
 
 /// The default heading colour.
 pub const HEADING_BLUE: Rgb = Rgb(0x0F, 0x47, 0x61);
-/// Default body/heading fonts (theme minor/major): Inter, which is bundled, so a new document never
-/// names a missing font. Both constants name the same family.
-pub const BODY_FONT: &str = "Inter";
-pub const HEADING_FONT: &str = "Inter";
+/// Default body/heading fonts (theme minor/major). Vwrite: Times New Roman, as Vietnamese documents
+/// usually use. Windows has it (C:\\Windows\\Fonts\\times*.ttf); elsewhere the bundled Tinos, which
+/// measures exactly like it, draws it.
+pub const BODY_FONT: &str = "Times New Roman";
+pub const HEADING_FONT: &str = "Times New Roman";
 /// The font of text that no run, style or document default names a font for: Word draws it in
 /// Times New Roman, so a file that names no font anywhere opens as it does in Word (#10367). New
 /// documents name [`BODY_FONT`] in their defaults, so they never fall back to it.
@@ -546,7 +547,7 @@ impl StyleSheet {
     /// The built-in style set used for new documents.
     pub fn builtin() -> Self {
         let mut s = StyleSheet {
-            default_chr: CharProps { font: Some(BODY_FONT.into()), size: Some(12.0), kern: Some(1.0), lang: Some("en-US".into()), ..chr() },
+            default_chr: CharProps { font: Some(BODY_FONT.into()), size: Some(12.0), kern: Some(1.0), lang: Some("vi-VN".into()), ..chr() },
             default_para: ParaProps {
                 space_after: Some(8.0),
                 space_before: Some(0.0),

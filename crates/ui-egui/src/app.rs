@@ -229,7 +229,9 @@ impl WordApp {
             .mode(self.ui.theme.mode())
             .wheel_speed(WheelSpeed::new(line, point))
             .alt_code_pages(AltCodePages::new(ansi, oem))
-            .set(ComponentSet::Productivity);
+            .set(ComponentSet::Productivity)
+            // Vwrite: Microsoft Word's blue (#185ABD) for the selected tab's underline, File and the accent buttons.
+            .accent(Some(craft::theme::Rgba::rgb(0x18, 0x5A, 0xBD)));
         env.motion = self.ui.animations.motion_drawn(self.software_drawing);
         env.sizes = std::sync::Arc::clone(&APP_SIZES);
         env

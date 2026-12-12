@@ -36,6 +36,8 @@ impl WordApp {
     }
 
     fn post_status(&mut self, text: String, ms: f64, tone: Tone) {
+        // Vwrite: engine messages that name the upstream app name this one.
+        let text = if text.contains("WordCraft") { text.replace("WordCraft", "Vwrite") } else { text };
         self.status = Some(Status { text, until: monotonic_ms() + ms, tone });
     }
 

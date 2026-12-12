@@ -80,6 +80,7 @@ jobs:
           foreach ($f in 'README.md', 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE', 'ATTRIBUTION.md') {
             if (Test-Path $f) { Copy-Item $f $Portable }
           }
+          Copy-Item 'assets\fonts\OFL-LiberationSerif.txt' $Portable
           foreach ($ofl in Get-ChildItem -Path (Join-Path $env:CRAFT_FONTS_DIR 'fonts\*\OFL.txt') -ErrorAction SilentlyContinue) {
             Copy-Item $ofl.FullName (Join-Path $Portable "OFL-$($ofl.Directory.Name).txt")
           }
@@ -97,13 +98,20 @@ jobs:
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: vwrite-v0.1.0
-          name: Vwrite 0.1.0
+          tag_name: vwrite-v0.2.0
+          name: Vwrite 0.2.0
           target_commitish: vwrite
           make_latest: true
           files: Vwrite-windows-x64-portable.zip
           body: |
-            Vwrite 0.1.0 — trình soạn thảo văn bản giao diện tiếng Việt (bản dựng Windows x64 portable).
+            Vwrite 0.2.0 — trình soạn thảo văn bản giao diện tiếng Việt (bản dựng Windows x64 portable).
+
+            Mới trong 0.2.0:
+            - Thanh công cụ (ribbon) sắp xếp theo Microsoft Word 365: thẻ Tệp, Trang chủ, Chèn, Vẽ, Thiết kế, Bố cục,
+              Tham chiếu, Gửi thư, Xem lại, Xem, Trợ giúp; nhóm Bảng tạm, Phông chữ, Đoạn văn, Kiểu, Chỉnh sửa;
+              biểu tượng lớn 32 px / nhỏ 16 px; màu xanh Word; tiêu đề "Tài liệu1 - Vwrite"; thanh trạng thái "Trang 1 / 1", "N từ".
+            - Phông chữ mặc định Times New Roman cỡ 12 (lấy từ phông của Windows; dự phòng Liberation Serif, giấy phép OFL).
+            - Mọi phần giới thiệu mang tên Vwrite.
 
             Tải `Vwrite-windows-x64-portable.zip`, giải nén và chạy `Vwrite.exe`. Bản dựng chưa ký số:
             nếu Windows SmartScreen cảnh báo, chọn "Thông tin thêm" › "Vẫn chạy".

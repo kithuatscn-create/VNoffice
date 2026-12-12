@@ -1152,7 +1152,7 @@ impl WordApp {
                     _ => "",
                 };
                 let msg = match e.text() {
-                    Some(text) => i18n::fmt(tl!(text.english), &[("app", "WordCraft"), ("error", detail)]),
+                    Some(text) => i18n::fmt(tl!(text.english), &[("app", "Vwrite"), ("error", detail)]),
                     None => i18n::fmt(tl!("Couldn't make WordCraft the default: {error}"), &[("error", detail)]),
                 };
                 self.status(msg.clone());
