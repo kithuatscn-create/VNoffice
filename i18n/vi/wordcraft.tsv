@@ -357,3 +357,46 @@
 	Search	Tìm kiếm
 	Language	Ngôn ngữ
 	Help	Trợ giúp
+# Vwrite 0.2.1: font box, Home ribbon tooltips and shared control words
+	Paste as Nested Table	Dán dưới dạng Bảng Lồng nhau
+	Split Lines into Paragraphs	Tách Dòng thành Đoạn văn
+	Add Blank Paragraphs Between	Thêm Đoạn trống Ở giữa
+	Separate Paragraphs	Tách Đoạn văn
+	Delete Blank Paragraphs	Xóa Đoạn trống
+	Remove Leading Spaces	Loại bỏ Khoảng trắng Đầu dòng
+	Remove Extra Spaces	Loại bỏ Khoảng trắng Thừa
+	Indent Leading Spaces	Thụt lề Khoảng trắng Đầu dòng
+	Indents to Leading Spaces	Chuyển Thụt lề thành Khoảng trắng Đầu dòng
+	Join Lines	Nối Dòng
+	Delete Blank Paragraphs in the Whole Document	Xóa Đoạn trống trong Toàn bộ Tài liệu
+	Remove Leading Spaces in the Whole Document	Loại bỏ Khoảng trắng Đầu dòng trong Toàn bộ Tài liệu
+	Remove Extra Spaces in the Whole Document	Loại bỏ Khoảng trắng Thừa trong Toàn bộ Tài liệu
+	Search and select fonts	Phông
+	Recently Used Fonts	Phông Đã dùng Gần đây
+	All Fonts	Tất cả Phông
+	Sample	Mẫu
+	No matches found.	Không tìm thấy kết quả phù hợp.
+	Font information is loading.	Đang tải thông tin phông chữ.
+	The font list is ready.	Danh sách phông chữ đã sẵn sàng.
+	Not installed	Chưa cài đặt
+	Loading fonts…	Đang tải phông chữ…
+	Show styles	Hiện kiểu
+	Hide styles	Ẩn kiểu
+	{label} options	Tùy chọn {label}
+	Mixed	Hỗn hợp
+	No matches	Không có kết quả
+	Expand {row}	Mở rộng {row}
+	Collapse {row}	Thu gọn {row}
+	More ({row})	Thêm ({row})
+	Search menus	Tìm kiếm menu
+	Escape	Esc
+	Select Custom Color…	Chọn Màu Tùy chỉnh…
+	Choose Color…	Chọn Màu…
+	Standard colors	Màu chuẩn
+	{label} theme colours	Màu chủ đề {label}
+	{label} standard colours	Màu chuẩn {label}
+	An integer between {low} and {high} is required. Closest value inserted.	Cần một số nguyên trong khoảng từ {low} đến {high}. Đã chèn giá trị gần nhất.
+	A value between {low} and {high} is required. Closest value inserted.	Cần một giá trị trong khoảng từ {low} đến {high}. Đã chèn giá trị gần nhất.
+	A number between {low} and {high} is required. Closest value inserted.	Cần một số trong khoảng từ {low} đến {high}. Đã chèn giá trị gần nhất.
+	Close {tab}	Đóng {tab}
+	Pick a date	Chọn ngày

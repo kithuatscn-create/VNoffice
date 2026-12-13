@@ -30,6 +30,9 @@ Team và các cộng tác viên (MIT OR Apache-2.0). Thay đổi so với bản 
   riêng của ứng dụng, không dùng hình ảnh của Microsoft).
 - Phông chữ mặc định Times New Roman cỡ 12 (phông của Windows; nơi không có thì dùng Liberation Serif đi kèm,
   cùng kích thước chữ, giấy phép OFL).
+- Ô **Phông** trên thẻ Trang chủ giống Word: danh sách phẳng, mỗi tên phông vẽ bằng chính phông đó, các mục
+  Phông Chủ đề / Phông Đã dùng Gần đây / Tất cả Phông; gõ để lọc, Enter để áp dụng. Thư viện chọn phông
+  (`craft-font-manager` của craft-libs, MIT OR Apache-2.0) được đưa vào `vendor/craft-font-manager` để sửa.
 - Bản dựng Windows x64 portable tự động bằng GitHub Actions (`.github/workflows/build-windows.yml`).
 
 Vwrite is not an ArtCraft product and is not endorsed by the ArtCraft Team.

@@ -198,3 +198,7 @@ egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "c4550042
 egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
 
+
+# Vwrite: the Word-style font box lives in a vendored copy of craft-font-manager (see its Cargo.toml).
+[patch."https://github.com/storytold/craft-libs"]
+craft-font-manager = { path = "vendor/craft-font-manager" }

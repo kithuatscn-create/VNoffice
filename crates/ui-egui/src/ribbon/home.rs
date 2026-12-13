@@ -135,7 +135,7 @@ fn font_size_box(ui: &mut Ui, app: &mut WordApp, current: &str) {
         current,
         |ui, size| {
             let out = craft::ui::pickers::ComboBox::new(tl!("Font Size").to_string(), Bind::given(size.clone()), font_size_entries())
-                .tooltip(tl!("Font Size").to_string())
+                .tooltip(format!("{}\nThay đổi cỡ của văn bản.", tl!("Font Size")))
                 .show(ui);
             (out.edit, ())
         },

@@ -4,7 +4,7 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use craft::font_manager::Catalog;
 use craft::font_manager::picker::{FontPicker, FontPickerKind, FontPickerOutput, FontPickerSettings, MissingAdvice};
-use craft::ui::contract::{Bind, Show as _};
+use craft::ui::contract::{Bind, Props as _, Show as _};
 use craft::ui::runtime::env::Label;
 use egui::Ui;
 use serde_json::json;
@@ -78,7 +78,25 @@ pub fn font_picker<'a>(
     actions: &'a [Label],
     shown_as: Option<&'a str>,
 ) -> FontPicker<'a> {
+    font_picker_with(label, family, catalog, settings, actions, shown_as, true)
+}
+
+/// Word's tooltip over the font box: its name, then what it does.
+pub(crate) const FONT_TIP: &str = "Phông\nChọn phông chữ mới cho văn bản.";
+
+/// [`font_picker`], with Word's tooltip only when `tip` (the ribbon holds it back while the list is open, so it
+/// never covers the list).
+fn font_picker_with<'a>(
+    label: impl Into<Label>,
+    family: Bind<'a, String>,
+    catalog: &'a Arc<Catalog>,
+    settings: Bind<'a, FontPickerSettings>,
+    actions: &'a [Label],
+    shown_as: Option<&'a str>,
+    tip: bool,
+) -> FontPicker<'a> {
     let picker = FontPicker::new(label, family, catalog).kind(FontPickerKind::Plain).settings(settings).actions(actions);
+    let picker = if tip { picker.tooltip(FONT_TIP) } else { picker };
     let picker = if actions.is_empty() { picker } else { picker.advice(MissingAdvice::AddFont) };
     match shown_as {
         Some(face) => picker.shown_as(face),
@@ -114,8 +132,23 @@ pub fn font_box(ui: &mut Ui, app: &mut WordApp, label: impl Into<Label>, family:
     let warning = app.font_box_warning(family);
     let rows = actions();
     let catalog = app.font_catalog();
+    // Word's theme fonts at the top of the list: the document's heading and body fonts.
+    let settings = &app.session.doc.settings;
+    let mut theme: Vec<(String, String)> = Vec::with_capacity(2);
+    if !settings.major_font.is_empty() {
+        theme.push((settings.major_font.clone(), "Đầu đề".to_owned()));
+    }
+    if !settings.minor_font.is_empty() {
+        theme.push((settings.minor_font.clone(), "Nội dung".to_owned()));
+    }
+    // The list's open state from the last pass: the tooltip is held back while the list shows.
+    let open_key = ui.id().with("vwrite.fontBox.listOpen");
+    let was_open = ui.data(|d| d.get_temp::<bool>(open_key)).unwrap_or(false);
     // PLAN: assumed `UiState::font_picker: FontPickerSettings`, replacing `recent_fonts` (app-hub).
-    let mut out = font_picker(label, Bind::bound(family), &catalog, Bind::bound(&mut app.ui.font_picker), &rows, warning.as_deref()).show(ui);
+    let picker = font_picker_with(label, Bind::bound(family), &catalog, Bind::bound(&mut app.ui.font_picker), &rows, warning.as_deref(), !was_open)
+        .theme_fonts(&theme[..]);
+    let mut out = picker.show(ui);
+    ui.data_mut(|d| d.insert_temp(open_key, out.list_open));
     name_picked_face(&mut out, family, &catalog);
     if let Some(command) = out.action.and_then(action_command) {
         let _ = app.run(command, json!({}));

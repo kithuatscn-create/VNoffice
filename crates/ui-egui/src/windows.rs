@@ -53,7 +53,9 @@ pub(crate) fn title(name: &str, dirty: bool) -> String {
 /// [`title`] for an explicit channel name: the stable spelling is unchanged, and a Nightly's keeps
 /// its channel after the document and the unsaved dot.
 fn channel_title(name: &str, dirty: bool, app: &str) -> String {
-    format!("{name}{} - {app}", if dirty { " •" } else { "" })
+    // Vwrite: Word's title, "Tài liệu1 - Vwrite", whether or not the document has unsaved changes.
+    let _ = dirty;
+    format!("{name} - {app}")
 }
 
 #[cfg(test)]
@@ -61,9 +63,9 @@ mod channel_title_tests {
     #[test]
     fn the_channel_name_stays_in_every_document_title() {
         assert_eq!(super::channel_title("Document1", false, "WordCraft"), "Document1 - WordCraft");
-        assert_eq!(super::channel_title("Document1", true, "WordCraft"), "Document1 • - WordCraft");
+        assert_eq!(super::channel_title("Document1", true, "WordCraft"), "Document1 - WordCraft");
         assert_eq!(super::channel_title("Letter", false, "WordCraft Nightly"), "Letter - WordCraft Nightly");
-        assert_eq!(super::channel_title("Letter", true, "WordCraft Nightly"), "Letter • - WordCraft Nightly");
+        assert_eq!(super::channel_title("Letter", true, "WordCraft Nightly"), "Letter - WordCraft Nightly");
     }
 }
 
