@@ -31,6 +31,7 @@ mod review;
 mod shape;
 mod table;
 mod tabs;
+mod teacher;
 mod underline;
 mod view;
 
@@ -62,6 +63,7 @@ use review::{developer, help, review};
 use shape::shape_format;
 use table::{table_design, table_layout};
 use tabs::reading_toolbar;
+use teacher::teacher;
 pub use tabs::{
     TABS, contextual_tabs, has_chart_selected, has_picture_selected, has_shape_selected, has_smart_art_selected, in_table_public, resolve_tab,
 };
@@ -164,7 +166,7 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) -> RibbonOutput<String> {
         StripEnd::command(
             tl!("Share").to_string(),
             IconSpec::svg(IconId::new("share")),
-            CommandRef::with_params("ui.backstage", json!({"value": true, "page": "export"})),
+            CommandRef::with_params("ui.backstage", json!({"value": true, "page": "share"})),
         )
         .variant(Variant::PRIMARY),
     ];
@@ -235,6 +237,7 @@ fn tab_body(row: &mut RibbonRow<'_>, app: &mut WordApp, tab: &str) {
         "References" => references(row, app),
         "Mailings" => mailings(row, app),
         "Review" => review(row, app),
+        "Teacher" => teacher(row, app),
         "View" => view(row, app),
         "Developer" => developer(row, app),
         "Citations" => zotero(row, app),

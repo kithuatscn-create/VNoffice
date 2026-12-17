@@ -20,6 +20,7 @@ pub(super) fn references(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             crate::tl!("Table of Contents"),
             Some("references.toc"),
             |ui, _| {
+                MenuItem::heading(crate::tl!("Built-In")).show(ui);
                 for (label, params) in [
                     ("Automatic Table 1 (3 levels)", json!({"levels": 3})),
                     ("Automatic Table 2 (2 levels)", json!({"levels": 2, "title": "Table of Contents"})),

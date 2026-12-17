@@ -129,11 +129,11 @@
 	Only Print Even Pages	Chỉ In Trang Chẵn
 	Printer Default Sides	Mặt in Mặc định của Máy in
 	Use the printer's own setting	Theo cài đặt của máy in
-	Print One Sided	In Một mặt
-	Only print on one side of the page	Chỉ in trên một mặt của tờ giấy
-	Print on Both Sides, Long Edge	In Hai mặt, Lật Cạnh dài
+	Print One Sided	In Một Mặt
+	Only print on one side of the page	Chỉ in trên một mặt của trang
+	Print on Both Sides, Long Edge	In Hai Mặt, Lật Cạnh Dài
 	Flip pages on the long edge	Lật trang theo cạnh dài
-	Print on Both Sides, Short Edge	In Hai mặt, Lật Cạnh ngắn
+	Print on Both Sides, Short Edge	In Hai Mặt, Lật Cạnh Ngắn
 	Flip pages on the short edge	Lật trang theo cạnh ngắn
 	Collated	Đối chiếu
 	Uncollated	Không đối chiếu
@@ -294,7 +294,7 @@
 	Inverse	Đảo màu
 	Page color	Màu trang
 	Close\nOutline View	Đóng\nDạng xem Dàn bài
-	Copies:	Số bản:
+	Copies:	Bản sao:
 	Page Setup	Thiết lập Trang
 	Previous page	Trang trước
 	Next page	Trang sau
@@ -400,3 +400,128 @@
 	A number between {low} and {high} is required. Closest value inserted.	Cần một số trong khoảng từ {low} đến {high}. Đã chèn giá trị gần nhất.
 	Close {tab}	Đóng {tab}
 	Pick a date	Chọn ngày
+# Vwrite 0.2.2: Giáo viên tab, File pages, Print cards, Home/Insert menus (Word 365 Vietnamese wording).
+	Teacher	Giáo viên
+	Tools	Công cụ
+	Number\nto Words	Đổi Số\nthành Chữ
+	Number to Words	Đổi Số thành Chữ
+	Number to Words — Write the selected number in Vietnamese words, such as 1.250.000 → Một triệu hai trăm năm mươi nghìn.	Đổi Số thành Chữ — Viết số đang chọn thành chữ tiếng Việt, ví dụ 1.250.000 → Một triệu hai trăm năm mươi nghìn.
+	Words, with "đồng"	Thành chữ, kèm "đồng"
+	Words, "lẻ" for zero tens	Thành chữ, dùng "lẻ" thay "linh"
+	Words, "lẻ" and "đồng"	Thành chữ, dùng "lẻ", kèm "đồng"
+	Convert\nEncoding	Chuyển\nmã
+	Convert Encoding	Chuyển mã
+	Convert Encoding — Turn text typed in TCVN3 (ABC, .Vn fonts) or VNI (VNI- fonts) into Unicode.	Chuyển mã — Chuyển văn bản gõ bằng TCVN3 (ABC, phông .Vn) hoặc VNI (phông VNI-) sang Unicode.
+	Selection	Vùng chọn
+	Whole Document	Toàn bộ tài liệu
+	TCVN3 (ABC) → Unicode	TCVN3 (ABC) → Unicode
+	VNI → Unicode	VNI → Unicode
+	Detect from the font → Unicode	Tự nhận theo phông → Unicode
+	Exam	Đề thi
+	Exam\nFormat	Định dạng\nĐề thi
+	Exam Format — A4, Times New Roman 14, margins 2 / 2 / 3 / 1.5 cm (top, bottom, left, right) as Nghị định 30/2020/NĐ-CP.	Định dạng Đề thi — Khổ A4, Times New Roman 14, lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 1,5 cm theo Nghị định 30/2020/NĐ-CP.
+	Number Questions	Đánh số Câu
+	Number Questions — Câu 1., Câu 2.… at the start of each selected paragraph.	Đánh số Câu — Thêm "Câu 1.", "Câu 2."… ở đầu mỗi đoạn đang chọn.
+	Answer Options A B C D	Đáp án A B C D
+	Answer Options — A., B., C., D. at the start of the selected paragraphs.	Đáp án — Thêm "A.", "B.", "C.", "D." ở đầu các đoạn đang chọn.
+	Math\nSymbols	Ký hiệu\nToán
+	Math Symbols	Ký hiệu Toán
+	Math Symbols — Fractions, radicals, scripts, integrals, sums, matrices, systems, Greek letters, vectors, angles and degrees.	Ký hiệu Toán — Phân số, căn, mũ/chỉ số, tích phân, tổng, ma trận, hệ phương trình, chữ Hy Lạp, vectơ, góc và độ.
+	Fraction	Phân số
+	Radical	Căn thức
+	Integral	Tích phân
+	Sum and Limit	Tổng và Giới hạn
+	Matrix	Ma trận
+	System of Equations	Hệ phương trình
+	Vector	Vectơ
+	Angle	Góc
+	Degree	Độ
+	Document\nTemplates	Mẫu\nVăn bản
+	Document Templates	Mẫu Văn bản
+	Document Templates — Vietnamese administrative documents (Nghị định 30/2020/NĐ-CP) and legal documents (Nghị định 78/2025/NĐ-CP).	Mẫu Văn bản — Văn bản hành chính (Nghị định 30/2020/NĐ-CP) và văn bản quy phạm pháp luật (Nghị định 78/2025/NĐ-CP).
+	Administrative Documents (Nghị định 30/2020/NĐ-CP)	Văn bản hành chính (Nghị định 30/2020/NĐ-CP)
+	Legal Documents (Nghị định 78/2025/NĐ-CP)	Văn bản quy phạm pháp luật (Nghị định 78/2025/NĐ-CP)
+	Equation	Phương trình
+	Personalize your copy of Vwrite	Cá nhân hóa bản sao Vwrite của bạn
+	User name:	Tên người dùng:
+	Initials:	Chữ viết tắt:
+	The whole thing	Toàn bộ tài liệu
+	Just what you selected	Chỉ phần bạn đã chọn
+	Type specific pages, sections or ranges	Nhập các trang, phần hoặc dải trang cụ thể
+	Print Markup	In Đánh dấu
+	Custom Size	Kích thước Tùy chỉnh
+	More Paper Sizes...	Thêm Kích thước Giấy...
+	Normal Margins	Lề Bình thường
+	Narrow Margins	Lề Hẹp
+	Moderate Margins	Lề Vừa phải
+	Wide Margins	Lề Rộng
+	Mirrored Margins	Lề Đối xứng
+	Office 2003 Default Margins	Lề Mặc định Office 2003
+	Custom Margins	Lề Tùy chỉnh
+	Custom Margins...	Lề Tùy chỉnh...
+	Left: {left}   Right: {right}	Trái: {left}   Phải: {right}
+	Scale to Paper Size	Co giãn theo Khổ Giấy
+	Printer	Máy in
+	Settings	Cài đặt
+	Share	Chia sẻ
+	Account	Tài khoản
+	Feedback	Phản hồi
+	Options	Tùy chọn
+	Save a copy to send by email or a chat app: as a PDF, which looks the same everywhere, or as a Word document others can edit.	Lưu một bản sao để gửi qua email hoặc ứng dụng nhắn tin: dạng PDF (hiển thị giống nhau ở mọi nơi) hoặc dạng tài liệu Word để người khác chỉnh sửa.
+	Share as PDF…	Chia sẻ dưới dạng PDF…
+	Share as Word Document…	Chia sẻ dưới dạng Tài liệu Word…
+	Product Information	Thông tin Sản phẩm
+	Version {version}	Phiên bản {version}
+	Based on WordCraft (MIT/Apache-2.0)	Dựa trên WordCraft (MIT/Apache-2.0)
+	About Vwrite	Giới thiệu về Vwrite
+	User Information	Thông tin Người dùng
+	Change user name…	Đổi tên người dùng…
+	Tell us what you think of Vwrite.	Hãy cho chúng tôi biết ý kiến của bạn về Vwrite.
+	I like something	Tôi thích điều gì đó
+	I don't like something	Tôi không thích điều gì đó
+	I have a suggestion	Tôi có đề xuất
+	Manage Document	Quản lý Tài liệu
+	Recover Unsaved Documents	Khôi phục Tài liệu Chưa lưu
+	Numbering Library	Thư viện Đánh số
+	List Library	Thư viện Danh sách
+	Change List Level	Thay đổi Mức Danh sách
+	Define New Multilevel List…	Xác định Danh sách Nhiều mức Mới…
+	Line Spacing Options…	Tùy chọn Giãn cách Dòng…
+	Add Space Before Paragraph	Thêm Khoảng cách Trước Đoạn văn
+	Remove Space After Paragraph	Loại bỏ Khoảng cách Sau Đoạn văn
+	Draw Table	Vẽ Bảng
+	View Gridlines	Xem Đường lưới
+	Borders and Shading…	Viền và Tô bóng…
+	Horizontal Line	Đường Ngang
+	Select All	Chọn Tất cả
+	Select All Text With Similar Formatting	Chọn Tất cả Văn bản có Định dạng Tương tự
+	Selection Pane…	Ngăn Chọn…
+	Insert Picture From	Chèn Ảnh Từ
+	This Device…	Thiết bị Này…
+	Built-in	Tích hợp sẵn
+	Built-In	Tích hợp sẵn
+	Top of Page	Đầu Trang
+	Bottom of Page	Cuối Trang
+	Current Position	Vị trí Hiện tại
+	Plain Number	Số Thường
+	Plain Number 1	Số Thường 1
+	Plain Number 2	Số Thường 2
+	Plain Number 3	Số Thường 3
+	Page X of Y	Trang X / Y
+	Diagram	SmartArt
+	Sentence case.	Viết hoa đầu câu.
+	lowercase	chữ thường
+	UPPERCASE	CHỮ HOA
+	Capitalize Each Word	Viết Hoa Mỗi Từ
+	tOGGLE cASE	đẢO cHỮ hOA/tHƯỜNG
+	Bottom Border	Viền Dưới
+	Top Border	Viền Trên
+	Left Border	Viền Trái
+	Right Border	Viền Phải
+	No Border	Không Viền
+	All Borders	Tất cả Viền
+	Outside Borders	Viền Ngoài
+	Inside Borders	Viền Trong
+	Bullet Library	Thư viện Dấu đầu dòng
+	Restart at 1	Bắt đầu lại từ 1
+	In Words	Thành chữ

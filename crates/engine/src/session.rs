@@ -40,6 +40,12 @@ pub use snapshot_types::EditSnapshot;
 use snapshot_types::{LayoutSlots, RunSnapshot};
 pub use view::{StylesPaneDock, ViewState};
 
+/// Vwrite's default user name (File › Options › General › Personalize your copy of Vwrite): the author of new
+/// documents, comments and tracked changes until the user sets their own.
+pub const DEFAULT_AUTHOR: &str = "Vwrite User";
+/// Vwrite's default initials, with [`DEFAULT_AUTHOR`].
+pub const DEFAULT_INITIALS: &str = "VW";
+
 /// An editing session: the app-wide state (clipboard, preferences, macros, the command registry…)
 /// and the open documents. The active document's state is in the session's own fields, which
 /// every command works on; the other open documents wait in [`DocState`] values and are swapped

@@ -28,7 +28,7 @@ Team và các cộng tác viên (MIT OR Apache-2.0). Thay đổi so với bản 
   Cài đặt, liên kết Thiết lập Trang, xem trước có điều hướng trang và thu phóng.
 - Thanh công cụ (ribbon), thanh tiêu đề và thanh trạng thái sắp xếp theo Microsoft Word 365 (biểu tượng
   riêng của ứng dụng, không dùng hình ảnh của Microsoft).
-- Phông chữ mặc định Times New Roman cỡ 12 (phông của Windows; nơi không có thì dùng Liberation Serif đi kèm,
+- Phông chữ mặc định Times New Roman cỡ 14 (phông của Windows; nơi không có thì dùng Liberation Serif đi kèm,
   cùng kích thước chữ, giấy phép OFL).
 - Ô **Phông** trên thẻ Trang chủ giống Word: danh sách phẳng, mỗi tên phông vẽ bằng chính phông đó, các mục
   Phông Chủ đề / Phông Đã dùng Gần đây / Tất cả Phông; gõ để lọc, Enter để áp dụng. Thư viện chọn phông

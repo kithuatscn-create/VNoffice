@@ -48,6 +48,7 @@ pub mod table_formula;
 pub mod table_mouse;
 pub mod table_resize;
 pub mod table_style;
+pub mod teacher;
 pub mod templates;
 pub mod text;
 pub mod tools;
@@ -73,6 +74,7 @@ pub fn registry() -> Registry {
     v.extend(font::specs());
     v.extend(phonetic::specs());
     v.extend(para::specs());
+    v.extend(teacher::specs());
     v.extend(lists::specs());
     v.extend(inspector::specs());
     v.extend(view::specs());

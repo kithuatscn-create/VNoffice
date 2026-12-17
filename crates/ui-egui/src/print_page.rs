@@ -370,15 +370,17 @@ fn settings(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>, hide_message: 
         // Show the first page that will print.
         app.print.settings.preview = 0;
     }
+    // Vwrite: Word's cards in Word's order: sides, collation, orientation, paper, margins, pages per sheet (with
+    // Scale to Paper Size). Word has no colour card; grayscale stays in the printer's own properties.
     if chooses {
         duplex_card(app, ui);
+    } else {
+        let _ = card(ui, "print_duplex", "onePage", tl!("Print One Sided"), tl!("Only print on one side of the page"), &[], false);
     }
     collate_card(app, ui);
-    if chooses {
-        color_card(app, ui);
-    }
     orientation_card(app, ui);
     paper_card(app, ui, lay);
+    margins_card(app, ui);
     pages_per_sheet_card(app, ui);
     if app.print.settings.pages_per_sheet.starts_with("booklet") {
         Text::new(tl!("Booklets: duplex on the short edge. Blank pages are added at the end.")).shade(Shade::Muted).show(ui);
@@ -387,15 +389,9 @@ fn settings(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>, hide_message: 
         let _ = app.run("ui.dialog", json!({"name": "pageSetup"}));
     }
 
-    match wordcraft_engine::print::plan(&app.print.settings.params(), total, current) {
-        Ok(plan) => {
-            let msg =
-                crate::i18n::fmt(tl!("{count} of {total} pages will print"), &[("count", &plan.chosen.to_string()), ("total", &total.to_string())]);
-            Text::new(msg).shade(Shade::Muted).show(ui);
-        }
-        Err(e) => {
-            Text::new(e.to_string()).tone(Tone::Bad).show(ui);
-        }
+    // As Word: nothing under the link unless the pages typed can't print.
+    if let Err(e) = wordcraft_engine::print::plan(&app.print.settings.params(), total, current) {
+        Text::new(e.to_string()).tone(Tone::Bad).show(ui);
     }
 }
 
@@ -496,39 +492,46 @@ fn printer_choice(app: &mut WordApp, ui: &mut Ui, hide_message: bool) {
     }
 }
 
-/// Print All Pages, the current page, the selection or custom pages, and odd or even pages only; true when it changed.
+/// Print All Pages, Print Selection, Print Current Page or Custom Print, then Print Markup and odd or even pages only,
+/// in Word's order; true when what prints changed.
 fn range_card(app: &mut WordApp, ui: &mut Ui) -> bool {
     let s = &app.print.settings;
+    let markup = app.session.prefs.print_markup;
     let ranges: [(&str, &str, &str); 4] = [
-        ("all", tl!("Print All Pages"), tl!("The whole document")),
+        ("all", tl!("Print All Pages"), tl!("The whole thing")),
+        ("selection", tl!("Print Selection"), tl!("Just what you selected")),
         ("current", tl!("Print Current Page"), tl!("Just this page")),
-        ("selection", tl!("Print Selection"), tl!("Just the pages with the selection")),
-        ("custom", tl!("Custom Print"), tl!("Type specific pages, like 1-3, 5")),
+        ("custom", tl!("Custom Print"), tl!("Type specific pages, sections or ranges")),
     ];
-    let parities: [(&str, &str); 3] =
-        [("all", tl!("Print Odd and Even Pages")), ("odd", tl!("Only Print Odd Pages")), ("even", tl!("Only Print Even Pages"))];
     let (title, mut detail) = ranges.iter().find(|r| r.0 == s.range).map_or((ranges[0].1, ranges[0].2), |r| (r.1, r.2));
     if s.range == "custom" && !s.pages.trim().is_empty() {
         detail = s.pages.as_str();
     }
-    let detail = match parities.iter().find(|p| p.0 == s.parity && p.0 != "all") {
-        Some(parity) => format!("{detail} · {}", parity.1),
-        None => detail.to_owned(),
+    let detail = match s.parity.as_str() {
+        "odd" => format!("{detail} · {}", tl!("Only Print Odd Pages")),
+        "even" => format!("{detail} · {}", tl!("Only Print Even Pages")),
+        _ => detail.to_owned(),
     };
     let mut entries: Vec<Entry<String>> = ranges.iter().map(|(id, t, d)| card_entry(&format!("range:{id}"), t, d, *id == s.range)).collect();
     entries.push(Entry::separator());
-    entries.extend(parities.iter().map(|(id, t)| card_entry(&format!("parity:{id}"), t, "", *id == s.parity)));
+    entries.push(card_entry("markup", tl!("Print Markup"), "", markup));
+    entries.push(card_entry("parity:odd", tl!("Only Print Odd Pages"), "", s.parity == "odd"));
+    entries.push(card_entry("parity:even", tl!("Only Print Even Pages"), "", s.parity == "even"));
     let title = title.to_owned();
     let Some(picked) = card(ui, "print_range", "file", &title, &detail, &entries, true) else { return false };
+    if picked == "markup" {
+        let _ = app.run("file.printMarkup", json!({"value": !markup}));
+        return true;
+    }
     let s = &mut app.print.settings;
     if let Some(range) = picked.strip_prefix("range:") {
         let changed = s.range != range;
         s.range = range.to_owned();
         changed
     } else if let Some(parity) = picked.strip_prefix("parity:") {
-        let changed = s.parity != parity;
-        s.parity = parity.to_owned();
-        changed
+        // A checked choice picked again goes back to every page, as Word's check marks do.
+        s.parity = if s.parity == parity { "all".to_owned() } else { parity.to_owned() };
+        true
     } else {
         false
     }
@@ -568,7 +571,8 @@ fn collate_card(app: &mut WordApp, ui: &mut Ui) {
     }
 }
 
-/// Color or grayscale (the spooler's grayscale setting).
+/// Color or grayscale (the spooler's grayscale setting). Vwrite shows no colour card, as Word.
+#[allow(dead_code)]
 fn color_card(app: &mut WordApp, ui: &mut Ui) {
     let gray = app.printing.settings.grayscale;
     let choices: [(&str, bool, &str, &str); 2] = [
@@ -611,27 +615,66 @@ fn paper_dimensions(w: f32, h: f32) -> String {
     format!("{} cm x {} cm", cm(w), cm(h))
 }
 
-/// The paper: the document's own size, or a paper every page is scaled onto (Scale to paper size).
+/// The paper, as Word's card: the document's paper size, and a pick sets the document's paper (Layout › Size), with
+/// More Paper Sizes… opening Page Setup. Printing onto another paper is Scale to Paper Size, under pages per sheet.
 fn paper_card(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>) {
-    let paper = app.print.settings.paper.clone();
     let own = lay.pages.first().map(|page| (page.w, page.h));
-    let own_name = own.and_then(|(w, h)| wordcraft_geom::paper_name(w, h));
+    let own_name = own.and_then(|(w, h)| wordcraft_geom::paper_name(w, h).or_else(|| wordcraft_geom::paper_name(h, w)));
     let own_size = own.map(|(w, h)| paper_dimensions(w, h)).unwrap_or_default();
-    let (title, detail) = match wordcraft_geom::paper_by_name(&paper) {
-        Some((name, w, h)) if paper != NO_SCALING => (name.to_owned(), format!("{} · {}", paper_dimensions(w, h), tl!("Scaled to fit"))),
-        _ => (own_name.map_or_else(|| tl!("Document Paper Size").to_owned(), str::to_owned), own_size.clone()),
-    };
-    let mut entries = vec![card_entry(NO_SCALING, tl!("No Scaling"), tl!("Print each page at its own size"), paper == NO_SCALING)];
+    let title = own_name.map_or_else(|| tl!("Custom Size").to_owned(), str::to_owned);
+    let mut entries: Vec<Entry<String>> =
+        wordcraft_geom::PAPER_SIZES.iter().map(|(name, w, h)| card_entry(name, name, &paper_dimensions(*w, *h), Some(*name) == own_name)).collect();
     entries.push(Entry::separator());
-    entries.extend(wordcraft_geom::PAPER_SIZES.iter().map(|(name, w, h)| card_entry(name, name, &paper_dimensions(*w, *h), *name == paper)));
-    if let Some(picked) = card(ui, "print_paper", "size", &title, &detail, &entries, true) {
-        app.print.settings.paper = picked;
+    entries.push(card_entry("more", tl!("More Paper Sizes..."), "", false));
+    if let Some(picked) = card(ui, "print_paper", "size", &title, &own_size, &entries, true) {
+        if picked == "more" {
+            let _ = app.run("ui.dialog", json!({"name": "pageSetup"}));
+        } else {
+            let _ = app.run("layout.size", json!({"name": picked}));
+        }
     }
 }
 
-/// How many pages go on each sheet, or a booklet.
+/// The margins, as Word's card: the caret section's preset (Normal, Narrow, Moderate, Wide, Mirrored, Office 2003
+/// Default) or Custom Margins, and a pick sets the document's margins (Layout › Margins).
+fn margins_card(app: &mut WordApp, ui: &mut Ui) {
+    let current = wordcraft_engine::cmd::page::margins_preset_at(&app.session);
+    let x = wordcraft_engine::cmd::page::sect(&app.session);
+    let cm = |points: f32| {
+        let text = format!("{:.2}", points / 72.0 * 2.54);
+        let text = text.trim_end_matches('0').trim_end_matches('.').to_owned();
+        format!("{} cm", text.replace('.', ","))
+    };
+    let summary = crate::i18n::fmt(
+        tl!("Left: {left}   Right: {right}"),
+        &[("left", &cm(x.margin_left)), ("right", &cm(x.margin_right))],
+    );
+    let presets: [(&str, &str); 6] = [
+        ("normal", tl!("Normal Margins")),
+        ("narrow", tl!("Narrow Margins")),
+        ("moderate", tl!("Moderate Margins")),
+        ("wide", tl!("Wide Margins")),
+        ("mirrored", tl!("Mirrored Margins")),
+        ("office2003", tl!("Office 2003 Default Margins")),
+    ];
+    let title = presets.iter().find(|p| Some(p.0) == current).map_or_else(|| tl!("Custom Margins").to_owned(), |p| p.1.to_owned());
+    let mut entries: Vec<Entry<String>> = presets.iter().map(|(id, name)| card_entry(id, name, "", Some(*id) == current)).collect();
+    entries.push(Entry::separator());
+    entries.push(card_entry("custom", tl!("Custom Margins..."), "", false));
+    if let Some(picked) = card(ui, "print_margins", "margins", &title, &summary, &entries, true) {
+        if picked == "custom" {
+            let _ = app.run("ui.dialog", json!({"name": "pageSetup"}));
+        } else {
+            let _ = app.run("layout.margins", json!({"preset": picked}));
+        }
+    }
+}
+
+/// How many pages go on each sheet, or a booklet, then Scale to Paper Size (no scaling, or a paper every page is
+/// scaled onto), as Word's card.
 fn pages_per_sheet_card(app: &mut WordApp, ui: &mut Ui) {
     let now = app.print.settings.pages_per_sheet.clone();
+    let paper = app.print.settings.paper.clone();
     let name = |id: &str| -> String {
         match id {
             "1" => tl!("1 Page Per Sheet").to_owned(),
@@ -640,9 +683,24 @@ fn pages_per_sheet_card(app: &mut WordApp, ui: &mut Ui) {
             n => crate::i18n::fmt(tl!("{n} Pages Per Sheet"), &[("n", n)]),
         }
     };
-    let entries: Vec<Entry<String>> = PAGES_PER_SHEET.iter().map(|(id, _)| card_entry(id, &name(*id), "", *id == now)).collect();
-    if let Some(picked) = card(ui, "print_pages_per_sheet", "multiplePages", &name(now.as_str()), "", &entries, true) {
-        app.print.settings.pages_per_sheet = picked;
+    let mut entries: Vec<Entry<String>> = PAGES_PER_SHEET.iter().map(|(id, _)| card_entry(id, &name(*id), "", *id == now)).collect();
+    entries.push(Entry::separator());
+    let scale = tl!("Scale to Paper Size");
+    entries.push(card_entry(&format!("scale:{NO_SCALING}"), &format!("{scale}: {}", tl!("No Scaling")), "", paper == NO_SCALING));
+    entries.extend(
+        wordcraft_geom::PAPER_SIZES
+            .iter()
+            .map(|(n, w, h)| card_entry(&format!("scale:{n}"), &format!("{scale}: {n}"), &paper_dimensions(*w, *h), *n == paper)),
+    );
+    let detail = match wordcraft_geom::paper_by_name(&paper) {
+        Some((n, _, _)) if paper != NO_SCALING => format!("{scale}: {n}"),
+        _ => String::new(),
+    };
+    if let Some(picked) = card(ui, "print_pages_per_sheet", "multiplePages", &name(now.as_str()), &detail, &entries, true) {
+        match picked.strip_prefix("scale:") {
+            Some(p) => app.print.settings.paper = p.to_owned(),
+            None => app.print.settings.pages_per_sheet = picked,
+        }
     }
 }
 

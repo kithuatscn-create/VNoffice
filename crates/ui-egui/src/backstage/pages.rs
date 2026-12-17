@@ -2,7 +2,6 @@
 
 use craft::i18n::Direction;
 use craft::ui::buttons::Button;
-use craft::ui::choice::Checkbox;
 use craft::ui::contract::{Bind, Gap, LeastWidth, Props as _, Show as _, ShowContainer as _, Sizing, clicked};
 use craft::ui::display::Text;
 use craft::ui::form::{Field, FieldGroup};
@@ -95,6 +94,11 @@ pub(super) fn info(ui: &mut Ui, app: &mut WordApp) {
         });
         let _ = Stack::new().fill_width().gap(Gap::Tight).show(ui, |ui, _| statistics(ui, &info));
     });
+    // Manage Document, as Word's Info page: Recover Unsaved Documents.
+    subheading(ui, "Manage Document");
+    if clicked(&Button::new(label("Recover Unsaved Documents")).id_salt("info-recover").show(ui)) {
+        app.ui.backstage_page = "recover".into();
+    }
 }
 
 /// The editable properties and the password controls.
@@ -191,18 +195,7 @@ fn statistics(ui: &mut Ui, info: &serde_json::Value) {
 pub(super) fn export(ui: &mut Ui, app: &mut WordApp) {
     if app.ui.backstage_page == "print" {
         heading(ui, "Print");
-        // Print Markup (a print setting, as in Word): the comments beside each page.
-        let mut markup = app.session.prefs.print_markup;
-        let out = Checkbox::new(Bind::bound(&mut markup))
-            .label(label("Print Markup"))
-            .tooltip(
-                tl!("Comments beside each page and tracked changes in PDFs, prints and images; a comment list at the end of web pages, Markdown and text.")
-                    .to_owned(),
-            )
-            .show(ui);
-        if out.value().is_some() {
-            let _ = app.run("file.printMarkup", json!({"value": markup}));
-        }
+        // Vwrite: Print Markup is in the first settings card's list, as Word's.
         crate::print_page::show(app, ui);
         return;
     }
@@ -212,5 +205,56 @@ pub(super) fn export(ui: &mut Ui, app: &mut WordApp) {
     // The row keeps the page's width from reaching the column, so the column is as wide as its least width.
     let _ = Row::new().show(ui, |ui, _| {
         let _ = Stack::new().least_width(LeastWidth::Dialog).gap(Gap::Stack).show(ui, |ui, _| crate::print_page::export_formats(app, ui));
+    });
+}
+
+/// Share, as Word's page: send the document as a copy others can open (a PDF, or a Word document), saved through
+/// the system's Save dialog. Vwrite has no cloud sharing.
+pub(super) fn share(ui: &mut Ui, app: &mut WordApp) {
+    heading(ui, "Share");
+    let _ = Text::new(label("Save a copy to send by email or a chat app: as a PDF, which looks the same everywhere, or as a Word document others can edit.")).show(ui);
+    let _ = Row::new().show(ui, |ui, _| {
+        let _ = Stack::new().least_width(LeastWidth::Dialog).gap(Gap::Stack).show(ui, |ui, _| {
+            for (name, ext) in [("Share as PDF…", "pdf"), ("Share as Word Document…", "docx")] {
+                if clicked(&Button::new(label(name)).id_salt(("share", ext)).sizing(Sizing::FillWidth).show(ui)) {
+                    app.export_dialog(ext);
+                }
+            }
+        });
+    });
+}
+
+/// Account, as Word's page: the product information (Vwrite, its version, its licence and the project it is based
+/// on) and About.
+pub(super) fn account(ui: &mut Ui, app: &mut WordApp) {
+    heading(ui, "Account");
+    subheading(ui, "Product Information");
+    let _ = Text::new("Vwrite".to_owned()).show(ui);
+    let _ = Text::new(crate::i18n::fmt(tl!("Version {version}"), &[("version", crate::credits::VWRITE_VERSION)])).show(ui);
+    let _ = Text::new(label("Based on WordCraft (MIT/Apache-2.0)")).show(ui);
+    if clicked(&Button::new(label("About Vwrite")).id_salt("account-about").show(ui)) {
+        let _ = crate::dialogs::open(app, "about", &json!({}));
+    }
+    subheading(ui, "User Information");
+    let _ = Text::new(app.session.author.clone()).show(ui);
+    if clicked(&Button::new(label("Change user name…")).id_salt("account-user").show(ui)) {
+        app.ui.backstage_page = "options".into();
+    }
+}
+
+/// Feedback, as Word's page: three ways to tell the Vwrite project what works and what doesn't, each opening the
+/// project's issue tracker in the browser.
+pub(super) fn feedback(ui: &mut Ui, _app: &mut WordApp) {
+    const ISSUES: &str = "https://github.com/kithuatscn-create/VNoffice/issues/new";
+    heading(ui, "Feedback");
+    let _ = Text::new(label("Tell us what you think of Vwrite.")).show(ui);
+    let _ = Row::new().show(ui, |ui, _| {
+        let _ = Stack::new().least_width(LeastWidth::Dialog).gap(Gap::Stack).show(ui, |ui, _| {
+            for (name, salt) in [("I like something", "like"), ("I don't like something", "dislike"), ("I have a suggestion", "suggest")] {
+                if clicked(&Button::new(label(name)).id_salt(("feedback", salt)).sizing(Sizing::FillWidth).show(ui)) {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(ISSUES));
+                }
+            }
+        });
     });
 }

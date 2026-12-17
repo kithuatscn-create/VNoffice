@@ -116,8 +116,9 @@ impl Session {
             goal_x,
             page_hint,
             registry,
-            author: "Người dùng Vwrite".into(),
-            initials: String::new(),
+            // Vwrite: as Word's "Personalize your copy", a default user name and initials.
+            author: super::DEFAULT_AUTHOR.into(),
+            initials: super::DEFAULT_INITIALS.into(),
             painter: None,
             copied_format: None,
             status: String::new(),

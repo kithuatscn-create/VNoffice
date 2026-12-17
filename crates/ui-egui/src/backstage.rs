@@ -29,24 +29,27 @@ use serde_json::json;
 use crate::WordApp;
 pub(crate) use thumbs::TemplateThumbs;
 
-/// The side menu: page id, label and icon (#1714).
-const PAGES: [(&str, &str, &str); 11] = [
+/// The side menu: page id, label and icon (#1714), in Word 365's order. Recover is reached from Info (Manage
+/// Document), as Word's Recover Unsaved Documents.
+const PAGES: [(&str, &str, &str); 10] = [
     ("home", "Home", "homeFolder"),
     ("new", "New", "blankPage"),
     ("open", "Open", "open"),
     ("info", "Info", "info"),
-    ("recover", "Recover", "recover"),
     ("save", "Save", "save"),
     ("saveAs", "Save As", "saveAs"),
     ("print", "Print", "print"),
+    ("share", "Share", "share"),
     ("export", "Export", "export"),
     ("close", "Close", "close"),
-    ("options", "Options", "options"),
 ];
+
+/// The pages at the foot of the side menu, as Word's: Account, Feedback, Options.
+const FOOT_PAGES: [(&str, &str, &str); 3] = [("account", "Account", "user"), ("feedback", "Feedback", "comment"), ("options", "Options", "options")];
 
 /// The Backstage pages' keytips, as Word's (#4960): Alt, F, then a letter. One badge per page: Word's
 /// older Print Preview key (V) is not shown.
-pub(crate) const KEYTIPS: [(&str, &str); 10] = [
+pub(crate) const KEYTIPS: [(&str, &str); 13] = [
     ("home", "H"),
     ("new", "N"),
     ("open", "O"),
@@ -54,8 +57,11 @@ pub(crate) const KEYTIPS: [(&str, &str); 10] = [
     ("save", "S"),
     ("saveAs", "A"),
     ("print", "P"),
+    ("share", "Z"),
     ("export", "E"),
     ("close", "C"),
+    ("account", "D"),
+    ("feedback", "K"),
     ("options", "T"),
 ];
 
@@ -235,6 +241,9 @@ fn page_body(ui: &mut Ui, app: &mut WordApp, page: &str) {
         "info" => pages::info(ui, app),
         "recover" => pages::recovery(ui, app),
         "print" | "export" => pages::export(ui, app),
+        "share" => pages::share(ui, app),
+        "account" => pages::account(ui, app),
+        "feedback" => pages::feedback(ui, app),
         "options" => crate::options::page(app, ui),
         _ => home::home(ui, app),
     }
@@ -275,7 +284,7 @@ fn side_menu(ui: &mut Ui, band: f32, current: &str, has_document: bool, show_dis
                 |overrides| {
                     overrides.values.set(ControlPlace::SideMenu);
                 },
-                |ui| footer_links(ui, show_discord, choice),
+                |ui| footer_links(ui, current, show_discord, choice),
             );
         })
         .show(ui, |ui, _| {
@@ -292,8 +301,9 @@ fn side_menu(ui: &mut Ui, band: f32, current: &str, has_document: bool, show_dis
         });
 }
 
-/// The side menu's foot: the community link (unless the user turned it off) above About.
-fn footer_links(ui: &mut Ui, show_discord: bool, choice: &MenuChoice) {
+/// The side menu's foot, as Word's: Account, Feedback and Options (About is on the Account page), after the
+/// community link when it is on.
+fn footer_links(ui: &mut Ui, current: &str, show_discord: bool, choice: &MenuChoice) {
     if show_discord
         && clicked(
             &Button::new(label("Discord community"))
@@ -306,10 +316,18 @@ fn footer_links(ui: &mut Ui, show_discord: bool, choice: &MenuChoice) {
     {
         choice.discord.set(true);
     }
-    if clicked(
-        &Button::new(label("About")).id_salt("backstage-about").variant(Variant::GHOST).sizing(Sizing::FillWidth).align(HAlign::Start).show(ui),
-    ) {
-        choice.about.set(true);
+    for (id, name, icon) in FOOT_PAGES {
+        let row = Button::new(label(name))
+            .id_salt(("backstage-page", id))
+            .icon(crate::icons::spec(icon))
+            .variant(Variant::GHOST)
+            .sizing(Sizing::FillWidth)
+            .align(HAlign::Start)
+            .selected(current == id)
+            .show(ui);
+        if clicked(&row) {
+            *choice.page.borrow_mut() = Some(id);
+        }
     }
 }
 
@@ -370,7 +388,7 @@ pub(crate) fn go_to_page(app: &mut WordApp, id: &str) {
 
 /// The Backstage pages that work while no document is open (#1129).
 fn works_without_document(page: &str) -> bool {
-    matches!(page, "home" | "new" | "open" | "options")
+    matches!(page, "home" | "new" | "open" | "options" | "account" | "feedback")
 }
 
 /// The built-in templates in gallery order: display label and the `file.new` template id.

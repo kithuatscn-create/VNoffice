@@ -36,12 +36,8 @@ pub(super) fn view(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
                 Button::command(CommandRef::new("view.outline")).label(tl!("Outline").to_string()).icon(IconId::new("outline")).show(ui);
                 Button::command(CommandRef::new("view.draft")).label(tl!("Draft").to_string()).icon(IconId::new("draft")).show(ui);
-                ToggleButton::command(CommandRef::new("view.markdownSource"))
-                    .label(tl!("Markdown").to_string())
-                    .tooltip(tl!("Markdown Source").to_string())
-                    .icon(IconId::new("markdownSource"))
-                    .selected(v_source)
-                    .show(ui);
+                // Vwrite: Word has no Markdown view; Markdown Source stays in Search.
+                let _ = v_source;
             });
         });
     });
@@ -76,9 +72,6 @@ pub(super) fn view(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             show_check(ui, app, "Gridlines", "view.gridlines", v.gridlines);
             show_check(ui, app, "Navigation Pane", "view.navigationPane", v.nav_pane);
         });
-        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
-            show_check(ui, app, "Hide White Space", "view.hideWhiteSpace", v.hide_white_space);
-        });
     });
     row.group(RibbonGroup::new("view.zoom", tl!("Zoom").to_string(), IconId::new("zoom").into()), |ui| {
         labelled(ui, |ui| {
@@ -92,11 +85,7 @@ pub(super) fn view(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 .icon(crate::icons::spec("zoom100"))
                 .arrangement(Arrangement::Stacked)
                 .show(ui);
-            // Step the zoom up and down by 10% (issue #67), from whatever the page shows now.
-            Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
-                Button::command(CommandRef::new("view.zoomIn")).label(tl!("Zoom In").to_string()).icon(IconId::new("zoomIn")).show(ui);
-                Button::command(CommandRef::new("view.zoomOut")).label(tl!("Zoom Out").to_string()).icon(IconId::new("zoomOut")).show(ui);
-            });
+            // Vwrite: as Word, no Zoom In / Zoom Out here; the status bar's slider steps the zoom.
             Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
                 ToggleButton::command(CommandRef::new("view.onePage"))
                     .label(tl!("One Page").to_string())
@@ -181,24 +170,11 @@ pub(super) fn view(row: &mut RibbonRow<'_>, app: &mut WordApp) {
         .icon(IconId::new("switchWindows"))
         .arrangement(Arrangement::Stacked)
         .show(ui);
-        ToggleButton::command(CommandRef::new("view.fullScreen"))
-            .label(tl!("Full\nScreen").to_string())
-            .icon(IconId::new("fullScreen"))
-            .arrangement(Arrangement::Stacked)
-            .selected(v.full_screen)
-            .show(ui);
     });
     row.group(RibbonGroup::new("view.macros", tl!("Macros").to_string(), IconId::new("macros").into()), |ui| {
         Button::command(CommandRef::new("tools.macros"))
             .label(tl!("Macros").to_string())
             .icon(IconId::new("macros"))
-            .arrangement(Arrangement::Stacked)
-            .show(ui);
-    });
-    row.group(RibbonGroup::new("view.templates", tl!("Templates").to_string(), crate::icons::spec("documentTemplate")), |ui| {
-        Button::command(CommandRef::new("tools.templates"))
-            .label(tl!("Templates").to_string())
-            .icon(crate::icons::spec("documentTemplate"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
     });

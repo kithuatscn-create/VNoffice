@@ -29,7 +29,7 @@ use styles::{apply_paragraph_style, apply_style, apply_styles, create_style, del
 pub use tabs_borders::border_sides;
 use tabs_borders::{borders, tabs};
 use tools::{
-    blank_between, convert_breaks, indent_to_spaces, remove_blank, remove_extra_spaces, remove_line_breaks, separate_paragraphs, spaces_to_indent,
+    answer_options, blank_between, convert_breaks, convert_encoding, number_questions, indent_to_spaces, remove_blank, remove_extra_spaces, remove_line_breaks, separate_paragraphs, spaces_to_indent,
     trim_leading,
 };
 
@@ -309,6 +309,13 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"scope"?: "selection|all"}"#),
         CommandSpec::new("para.removeLineBreaks", "Remove Line Breaks", "Home › Paragraph › Paragraph Tools", remove_line_breaks)
             .params(r#"{"scope"?: "selection|all"}"#),
+        // Vwrite's Teacher tab: exam questions and their answer options.
+        CommandSpec::new("teacher.numberQuestions", "Number Questions", "Teacher › Exam", number_questions)
+            .params(r#"{"scope"?: "selection|all", "start"?: number (default 1)}"#),
+        CommandSpec::new("teacher.answerOptions", "Answer Options", "Teacher › Exam", answer_options)
+            .params(r#"{"scope"?: "selection|all", "count"?: number of letters (default 4: A–D)}"#),
+        CommandSpec::new("teacher.convertEncoding", "Convert Encoding", "Teacher › Tools", convert_encoding)
+            .params(r#"{"from"?: "auto|tcvn3|vni" (auto: by each run's font), "scope"?: "selection|all"}"#),
     ]
 }
 

@@ -420,6 +420,11 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                     SplitButton::<String>::command(
                         CommandRef::with_params("para.numbering", json!({})),
                         SplitMenu::Body(Box::new(|ui, _| {
+                            // As Word's Numbering Library: None first, then the formats.
+                            MenuItem::heading(tl!("Numbering Library").to_string()).show(ui);
+                            MenuItem::command(CommandRef::with_params("para.numbering", json!({"off": true})))
+                                .label(tl!("None").to_string())
+                                .show(ui);
                             for (l, k) in [
                                 ("1. 2. 3.", "numbered"),
                                 ("1) 2) 3)", "numberedParen"),
@@ -432,10 +437,13 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                                 MenuItem::command(CommandRef::with_params("para.numbering", json!({"kind": k}))).label(tl!(l).to_string()).show(ui);
                             }
                             Divider::horizontal().show(ui);
+                            Menu::submenu_row(ui, tl!("Change List Level").to_string(), |ui, _| {
+                                for level in 0..9u8 {
+                                    let label = format!("{} {}", tl!("Level"), level + 1);
+                                    MenuItem::command(CommandRef::with_params("para.listLevel", json!({"level": level}))).label(label).show(ui);
+                                }
+                            });
                             MenuItem::command(CommandRef::new("para.restartNumbering")).label(tl!("Restart at 1").to_string()).show(ui);
-                            MenuItem::command(CommandRef::with_params("para.numbering", json!({"off": true})))
-                                .label(tl!("None").to_string())
-                                .show(ui);
                         })),
                     )
                     .icon(crate::icons::spec("numbering"))
@@ -445,6 +453,7 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                     SplitButton::<String>::command(
                         CommandRef::with_params("para.multilevel", json!({})),
                         SplitMenu::Body(Box::new(|ui, _| {
+                            MenuItem::heading(tl!("List Library").to_string()).show(ui);
                             for (l, k) in [("1. 1.1. 1.1.1.", "legal"), ("I. A. 1. a.", "outline")] {
                                 MenuItem::command(CommandRef::with_params("para.multilevel", json!({"kind": k}))).label(tl!(l).to_string()).show(ui);
                             }
@@ -466,13 +475,15 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                                 MenuItem::command(CommandRef::with_params("list.multilevelPreset", json!({"preset": k}))).label(text).show(ui);
                             }
                             Divider::horizontal().show(ui);
+                            // As Word: Change List Level as a submenu, then Define New Multilevel List….
+                            Menu::submenu_row(ui, tl!("Change List Level").to_string(), |ui, _| {
+                                for lv in 0..9u64 {
+                                    MenuItem::command(CommandRef::with_params("para.listLevel", json!({"level": lv})))
+                                        .label(crate::i18n::fmt(tl!("Change to Level {n}"), &[("n", &(lv + 1).to_string())]))
+                                        .show(ui);
+                                }
+                            });
                             MenuItem::command(CommandRef::new("list.define")).label(tl!("Define New Multilevel List…").to_string()).show(ui);
-                            Divider::horizontal().show(ui);
-                            for lv in 0..9u64 {
-                                MenuItem::command(CommandRef::with_params("para.listLevel", json!({"level": lv})))
-                                    .label(crate::i18n::fmt(tl!("Change to Level {n}"), &[("n", &(lv + 1).to_string())]))
-                                    .show(ui);
-                            }
                         })),
                     )
                     .icon(crate::icons::spec("multilevel"))
@@ -511,14 +522,15 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                         .icon(IconId::new("lineSpacing"))
                         .tooltip(tl!("Line and Paragraph Spacing").to_string());
                     menu_button(ui, face, tl!("Line and Paragraph Spacing").to_string(), Some("para.lineSpacing"), |ui, _| {
-                        for v in [1.0, 1.15, 1.5, 2.0, 2.5, 3.0] {
-                            MenuItem::command(CommandRef::with_params("para.lineSpacing", json!({"value": v}))).label(format!("{v}")).show(ui);
+                        // Word's values, written the Vietnamese way (1,0 1,15 1,5 2,0 2,5 3,0).
+                        for (v, shown) in [(1.0, "1,0"), (1.15, "1,15"), (1.5, "1,5"), (2.0, "2,0"), (2.5, "2,5"), (3.0, "3,0")] {
+                            MenuItem::command(CommandRef::with_params("para.lineSpacing", json!({"value": v}))).label(shown.to_string()).show(ui);
                         }
                         Divider::horizontal().show(ui);
                         for (label, id) in [
+                            ("Line Spacing Options…", "para.dialog"),
                             ("Add Space Before Paragraph", "para.addSpaceBefore"),
                             ("Remove Space After Paragraph", "para.removeSpaceAfter"),
-                            ("Line Spacing Options…", "para.dialog"),
                         ] {
                             MenuItem::command(CommandRef::new(id)).label(tl!(label).to_string()).show(ui);
                         }
@@ -541,6 +553,8 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                             }
                             Divider::horizontal().show(ui);
                             MenuItem::command(CommandRef::new("insert.horizontalLine")).label(tl!("Horizontal Line").to_string()).show(ui);
+                            MenuItem::command(CommandRef::with_params("table.draw", json!({}))).label(tl!("Draw Table").to_string()).show(ui);
+                            MenuItem::command(CommandRef::new("table.viewGridlines")).label(tl!("View Gridlines").to_string()).show(ui);
                             MenuItem::command(CommandRef::new("para.borders")).label(tl!("Borders and Shading…").to_string()).show(ui);
                         })),
                     )
@@ -574,7 +588,12 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 .show(ui);
             let face = Button::new(tl!("Select").to_string()).icon(IconId::new("select")).tooltip(tl!("Select").to_string());
             menu_button(ui, face, tl!("Select").to_string(), Some("select.all"), |ui, _| {
-                for (label, id) in [("Select All", "select.all"), ("Select Paragraph", "select.paragraph"), ("Select Sentence", "select.sentence")] {
+                // Word's Select menu: Select All, Select All Text With Similar Formatting, Selection Pane….
+                for (label, id) in [
+                    ("Select All", "select.all"),
+                    ("Select All Text With Similar Formatting", "select.similar"),
+                    ("Selection Pane…", "arrange.selectionPane"),
+                ] {
                     MenuItem::command(CommandRef::new(id)).label(tl!(label).to_string()).show(ui);
                 }
             });

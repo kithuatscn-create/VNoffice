@@ -122,13 +122,14 @@ pub(super) fn layout(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 });
                 let hy = app.session.doc.settings.auto_hyphenation;
                 menu_button(ui, inline("Hyphenation", "hyphenation"), tl!("Hyphenation"), Some("layout.hyphenation"), |ui, _| {
-                    MenuItem::command(CommandRef::with_params("layout.hyphenation", json!({"value": true})))
-                        .label(tl!("Automatic"))
-                        .radio_mark(hy)
-                        .show(ui);
+                    // Word's order: None, Automatic, Manual, Hyphenation Options….
                     MenuItem::command(CommandRef::with_params("layout.hyphenation", json!({"value": false})))
                         .label(tl!("None"))
                         .radio_mark(!hy)
+                        .show(ui);
+                    MenuItem::command(CommandRef::with_params("layout.hyphenation", json!({"value": true})))
+                        .label(tl!("Automatic"))
+                        .radio_mark(hy)
                         .show(ui);
                     MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "manualHyphenation"}))).label(tl!("Manual…")).show(ui);
                     Divider::horizontal().show(ui);

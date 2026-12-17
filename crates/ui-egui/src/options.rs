@@ -371,7 +371,7 @@ impl PreferencesModel for OptionsModel<'_> {
                     ))],
                 ),
                 GroupSpec::new(
-                    Some(tl!("Personalize")),
+                    Some(tl!("Personalize your copy of Vwrite")),
                     vec![
                         RowSpec::new("general.userName", tl!("User name:"), RowKind::Text(&app.session.author)).enabled(!protected),
                         RowSpec::new("general.initials", tl!("Initials:"), RowKind::Text(&app.session.initials)).placeholder(&s.initials_hint),

@@ -232,6 +232,11 @@ impl WordApp {
             .set(ComponentSet::Productivity)
             // Vwrite: Microsoft Word's blue (#185ABD) for the selected tab's underline, File and the accent buttons.
             .accent(Some(craft::theme::Rgba::rgb(0x18, 0x5A, 0xBD)));
+        // Vwrite: Word 365's light look (#F3F3F3 chrome and ribbon, grey group titles, #185ABD blue), as a theme of
+        // its own over the suite's default; an unreadable file keeps the default theme.
+        if let Some(theme) = vwrite_theme() {
+            env = env.library_theme(theme).accent(Some(craft::theme::Rgba::rgb(0x18, 0x5A, 0xBD)));
+        }
         env.motion = self.ui.animations.motion_drawn(self.software_drawing);
         env.sizes = std::sync::Arc::clone(&APP_SIZES);
         env
@@ -498,4 +503,18 @@ impl WordApp {
         // The synthetic step this frame took is done even when drawing ended early.
         self.control_ui(&ctx);
     }
+}
+
+/// Vwrite's Word-like theme (`assets/vwrite-theme.json`), parsed once; `None` when it does not parse.
+fn vwrite_theme() -> Option<std::sync::Arc<craft::theme::ThemeDef>> {
+    static THEME: std::sync::LazyLock<Option<std::sync::Arc<craft::theme::ThemeDef>>> = std::sync::LazyLock::new(|| {
+        match craft::theme::format::parse(include_bytes!("../../../assets/vwrite-theme.json")) {
+            Ok(file) => Some(std::sync::Arc::new(file.theme)),
+            Err(_) => {
+                log::warn!("Vwrite theme did not parse; using the default theme");
+                None
+            }
+        }
+    });
+    THEME.clone()
 }

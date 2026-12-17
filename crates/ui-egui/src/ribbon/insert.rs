@@ -101,11 +101,17 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
         }
     });
     row.group(RibbonGroup::new("Illustrations", crate::tl!("Illustrations"), IconId::new("picture").into()), |ui| {
-        Button::command(CommandRef::with_params("insert.picture", json!({})))
-            .label(crate::tl!("Pictures"))
-            .icon(IconId::new("picture"))
-            .arrangement(Arrangement::Stacked)
-            .show(ui);
+        // As Word's Pictures: a menu of where the picture comes from.
+        menu_button(
+            ui,
+            Button::new(crate::tl!("Pictures")).icon(IconId::new("picture")).tooltip(crate::tl!("Pictures")).arrangement(Arrangement::Stacked),
+            crate::tl!("Pictures"),
+            Some("insert.picture"),
+            |ui, _| {
+                MenuItem::heading(crate::tl!("Insert Picture From")).show(ui);
+                MenuItem::command(CommandRef::with_params("insert.picture", json!({}))).label(crate::tl!("This Device…")).icon(IconId::new("picture")).show(ui);
+            },
+        );
         menu_button(
             ui,
             Button::new(crate::tl!("Shapes")).icon(IconId::new("shapes")).tooltip(crate::tl!("Shapes")).arrangement(Arrangement::Stacked),
@@ -173,6 +179,7 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             crate::tl!("Header"),
             Some("insert.header"),
             |ui, _| {
+                MenuItem::heading(crate::tl!("Built-in")).show(ui);
                 for (label, preset) in [("Blank", "blank"), ("Blank (Three Columns)", "blankThree"), ("Document Title", "title")] {
                     MenuItem::command(CommandRef::with_params("insert.header", json!({"preset": preset}))).label(crate::tl!(label)).show(ui);
                 }
@@ -188,6 +195,7 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             crate::tl!("Footer"),
             Some("insert.footer"),
             |ui, _| {
+                MenuItem::heading(crate::tl!("Built-in")).show(ui);
                 for (label, preset) in [("Blank", "blank"), ("Blank (Three Columns)", "blankThree"), ("Page Number", "pageNumber")] {
                     MenuItem::command(CommandRef::with_params("insert.footer", json!({"preset": preset}))).label(crate::tl!(label)).show(ui);
                 }
@@ -206,14 +214,24 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             crate::tl!("Page Number"),
             Some("insert.pageNumber"),
             |ui, _| {
-                for (label, params) in [
-                    ("Top of Page", json!({"position": "top", "align": "right"})),
-                    ("Bottom of Page", json!({"position": "bottom", "align": "center"})),
-                    ("Page X of Y", json!({"position": "bottom", "format": "x of y"})),
-                    ("Current Position", json!({"position": "current"})),
-                ] {
-                    MenuItem::command(CommandRef::with_params("insert.pageNumber", params)).label(crate::tl!(label)).show(ui);
+                // As Word: Top of Page, Bottom of Page and Current Position, each a submenu of plain numbers.
+                for (label, position) in [("Top of Page", "top"), ("Bottom of Page", "bottom")] {
+                    Menu::submenu_row(ui, crate::tl!(label), |ui, _| {
+                        for (n, align) in [("Plain Number 1", "left"), ("Plain Number 2", "center"), ("Plain Number 3", "right")] {
+                            MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": position, "align": align})))
+                                .label(crate::tl!(n))
+                                .show(ui);
+                        }
+                        MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": position, "format": "x of y"})))
+                            .label(crate::tl!("Page X of Y"))
+                            .show(ui);
+                    });
                 }
+                Menu::submenu_row(ui, crate::tl!("Current Position"), |ui, _| {
+                    MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": "current"})))
+                        .label(crate::tl!("Plain Number"))
+                        .show(ui);
+                });
                 MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "pageNumbers"})))
                     .label(crate::tl!("Format Page Numbers…"))
                     .show(ui);

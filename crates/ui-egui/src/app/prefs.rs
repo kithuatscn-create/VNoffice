@@ -55,7 +55,12 @@ impl WordApp {
         {
             self.session.author = author;
         }
-        self.session.initials = std::mem::take(&mut self.ui.initials).chars().take(wordcraft_engine::cmd::options::MAX_INITIALS_CHARS).collect();
+        // Vwrite: saved initials win; with none saved, the default user keeps its default initials ("VW") and a name of the
+        // user's own takes the initials of its words.
+        let initials: String = std::mem::take(&mut self.ui.initials).chars().take(wordcraft_engine::cmd::options::MAX_INITIALS_CHARS).collect();
+        if !initials.trim().is_empty() || self.session.author != "Vwrite User" {
+            self.session.initials = initials;
+        }
         // A bound custom dictionary file is the source of truth: `load_user_dictionary` reads it
         // at start-up. Restoring the `ui.json` copy first would let a missing or unreadable file's
         // words reach the default `custom-dictionary.txt` on the next Add to Dictionary (#5840).

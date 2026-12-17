@@ -330,3 +330,188 @@ pub(super) fn remove_line_breaks(s: &mut Session, v: &Value) -> CmdResult {
     }
     sel_result(s)
 }
+
+/// The live text of a paragraph (tracked deletions left out), with each char's byte offset.
+fn live_text(para: &wordcraft_doc::Paragraph) -> Vec<(usize, char)> {
+    live_chars(para).collect()
+}
+
+/// The byte length of a leading label `prefix` + digits + "." or ")" + spaces (`Câu 12. `), or of a
+/// letter option `A. ` / `A) ` when `prefix` is empty, at the start of `chars`; 0 when there is none.
+fn label_len(chars: &[(usize, char)], prefix: &str, para_len: usize) -> usize {
+    let mut i = 0;
+    let p: Vec<char> = prefix.chars().collect();
+    if !p.is_empty() {
+        if chars.len() < p.len() || !chars.iter().zip(&p).all(|((_, a), b)| a.to_lowercase().eq(b.to_lowercase())) {
+            return 0;
+        }
+        i = p.len();
+        while chars.get(i).is_some_and(|(_, c)| *c == ' ') {
+            i += 1;
+        }
+        let digits = chars[i..].iter().take_while(|(_, c)| c.is_ascii_digit()).count();
+        if digits == 0 {
+            return 0;
+        }
+        i += digits;
+    } else {
+        if !chars.first().is_some_and(|(_, c)| matches!(*c, 'A'..='H')) {
+            return 0;
+        }
+        i = 1;
+    }
+    if !chars.get(i).is_some_and(|(_, c)| matches!(*c, '.' | ')' | ':')) {
+        return 0;
+    }
+    i += 1;
+    while chars.get(i).is_some_and(|(_, c)| *c == ' ' || *c == '\t') {
+        i += 1;
+    }
+    chars.get(i).map_or(para_len, |(off, _)| *off)
+}
+
+/// Puts `label` (bold) and a space at the start of the paragraph at `path`, in place of an older label
+/// `old` bytes long.
+fn relabel(s: &mut Session, story: StoryRef, path: &Path, old: usize, label: &str) -> Result<(), CmdError> {
+    if old > 0 {
+        apply_deletions(s, story, path, vec![(0, old)])?;
+    }
+    let mut props = s.doc.para(story, path).map(|p| p.props_at(0)).cloned().unwrap_or_default();
+    props.fmt_change = None;
+    props.del = None;
+    props.ins = if s.doc.settings.track_changes { Some(new_revision(s, RevisionKind::Insert)) } else { None };
+    let mut strong = props.clone();
+    strong.bold = Some(true);
+    let p = s.doc.para_mut(story, path)?;
+    p.insert_text(0, " ", &props)?;
+    p.insert_text(0, label, &strong)?;
+    p.touch();
+    Ok(())
+}
+
+/// Vwrite (Teacher tab) `teacher.numberQuestions`: "Câu 1.", "Câu 2."… in bold at the start of each
+/// selected paragraph that has text; a paragraph that starts with an answer option (A. B. C. D.)
+/// keeps it and is not counted. A label already there is replaced, so running it again renumbers.
+pub(super) fn number_questions(s: &mut Session, v: &Value) -> CmdResult {
+    let start = p::u64(v, "start").unwrap_or(1).clamp(1, 100_000);
+    scope_all(s, v)?;
+    let (story, paths) = targets(s)?;
+    check_target_edits(s, story, &paths)?;
+    let mut n = start;
+    for path in paths {
+        let Some(para) = s.doc.para(story, &path) else { continue };
+        let chars = live_text(para);
+        if chars.iter().all(|(_, c)| c.is_whitespace()) || label_len(&chars, "", para.len()) > 0 {
+            continue;
+        }
+        let old = label_len(&chars, "Câu", para.len());
+        relabel(s, story, &path, old, &format!("Câu {n}."))?;
+        n += 1;
+    }
+    sel_result(s)
+}
+
+/// Vwrite (Teacher tab) `teacher.answerOptions`: "A.", "B.", "C.", "D." in bold at the start of the
+/// selected paragraphs that have text, in turn (`count` letters, 4 by default, then A again). A
+/// letter already there is replaced; question lines ("Câu n.") are skipped and start a new set.
+pub(super) fn answer_options(s: &mut Session, v: &Value) -> CmdResult {
+    let count = p::u64(v, "count").unwrap_or(4).clamp(2, 8) as u8;
+    scope_all(s, v)?;
+    let (story, paths) = targets(s)?;
+    check_target_edits(s, story, &paths)?;
+    let mut i: u8 = 0;
+    for path in paths {
+        let Some(para) = s.doc.para(story, &path) else { continue };
+        let chars = live_text(para);
+        if chars.iter().all(|(_, c)| c.is_whitespace()) {
+            continue;
+        }
+        if label_len(&chars, "Câu", para.len()) > 0 {
+            i = 0;
+            continue;
+        }
+        let old = label_len(&chars, "", para.len());
+        let letter = char::from(b'A' + i % count);
+        relabel(s, story, &path, old, &format!("{letter}."))?;
+        i = i.wrapping_add(1) % count;
+    }
+    sel_result(s)
+}
+
+/// Vwrite (Teacher tab) `teacher.convertEncoding`: text typed in a legacy Vietnamese encoding
+/// (TCVN3 in `.Vn…` fonts, VNI in `VNI-…` fonts) becomes Unicode in Times New Roman or Arial, in
+/// the selected paragraphs or the whole document. `from: "auto"` converts the runs whose font says
+/// they are legacy text; `tcvn3` or `vni` converts every run. Pictures and fields stay as they are.
+pub(super) fn convert_encoding(s: &mut Session, v: &Value) -> CmdResult {
+    use crate::cmd::teacher::{Legacy, capitals_font, convert_legacy, legacy_kind, replacement_font};
+    let from = p::str(v, "from").unwrap_or("auto");
+    let forced = match from {
+        "auto" => None,
+        "tcvn3" => Some(Legacy::Tcvn3),
+        "vni" => Some(Legacy::Vni),
+        x => return Err(CmdError::Params(format!("unknown encoding `{x}` (auto|tcvn3|vni)"))),
+    };
+    scope_all(s, v)?;
+    let (story, paths) = targets(s)?;
+    check_target_edits(s, story, &paths)?;
+    let mut converted = 0usize;
+    for path in paths {
+        let Some(para) = s.doc.para(story, &path) else { continue };
+        let style = para.props.style.clone();
+        // Each live run with its text and the font it shows in (its own, else its style's).
+        let runs: Vec<(usize, usize, wordcraft_doc::CharProps, String)> = para
+            .run_ranges()
+            .filter(|(_, c)| c.del.is_none())
+            .map(|(r, c)| {
+                let font = s.doc.styles.resolve_char(style.as_deref(), c).font;
+                (r.start, r.end, c.clone(), font)
+            })
+            .collect();
+        for (a, b, props, font) in runs.into_iter().rev() {
+            let Some(kind) = forced.or_else(|| legacy_kind(&font)) else { continue };
+            let Some(text) = s.doc.para(story, &path).and_then(|p| p.text.get(a..b)).map(str::to_string) else { continue };
+            // Pieces between object characters, last first, so the earlier offsets stay valid.
+            let mut pieces: Vec<(usize, usize)> = Vec::new();
+            let mut start = None;
+            for (i, c) in text.char_indices() {
+                if c == wordcraft_doc::para::OBJ {
+                    if let Some(st) = start.take() {
+                        pieces.push((st, i));
+                    }
+                } else if start.is_none() {
+                    start = Some(i);
+                }
+            }
+            if let Some(st) = start {
+                pieces.push((st, text.len()));
+            }
+            let new_font = replacement_font(&font);
+            for (pa, pb) in pieces.into_iter().rev() {
+                let piece = &text[pa..pb];
+                let mut out = convert_legacy(piece, kind);
+                if capitals_font(&font) {
+                    out = out.to_uppercase();
+                }
+                if out == piece && new_font.is_none() {
+                    continue;
+                }
+                let mut np = props.clone();
+                np.fmt_change = None;
+                np.del = None;
+                np.ins = if s.doc.settings.track_changes { Some(new_revision(s, RevisionKind::Insert)) } else { None };
+                if let Some(f) = new_font {
+                    np.font = Some(f.to_string());
+                    np.font_cs = Some(f.to_string());
+                }
+                delete_in_para(s, story, &path, a + pa, a + pb)?;
+                let p = s.doc.para_mut(story, &path)?;
+                p.insert_text(a + pa, &out, &np)?;
+                p.touch();
+                converted += 1;
+            }
+        }
+    }
+    let mut result = sel_result(s)?;
+    result["converted"] = json!(converted);
+    Ok(result)
+}

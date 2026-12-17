@@ -447,7 +447,7 @@ fn size(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 fn current_size(s: &Session) -> f32 {
-    resolved(s).first().map(|r| r.size).unwrap_or(12.0)
+    resolved(s).first().map(|r| r.size).unwrap_or(14.0)
 }
 
 fn step_size(s: &mut Session, dir: i32) -> CmdResult {

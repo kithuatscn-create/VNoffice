@@ -513,7 +513,7 @@ impl Default for StyleSheet {
 
 /// The default heading colour.
 pub const HEADING_BLUE: Rgb = Rgb(0x0F, 0x47, 0x61);
-/// Default body/heading fonts (theme minor/major). Vwrite: Times New Roman, as Vietnamese documents
+/// Default body/heading fonts (theme minor/major). Vwrite: Times New Roman 14 pt, as Vietnamese documents
 /// usually use. Windows has it (C:\\Windows\\Fonts\\times*.ttf); elsewhere the bundled Tinos, which
 /// measures exactly like it, draws it.
 pub const BODY_FONT: &str = "Times New Roman";
@@ -547,7 +547,7 @@ impl StyleSheet {
     /// The built-in style set used for new documents.
     pub fn builtin() -> Self {
         let mut s = StyleSheet {
-            default_chr: CharProps { font: Some(BODY_FONT.into()), size: Some(12.0), kern: Some(1.0), lang: Some("vi-VN".into()), ..chr() },
+            default_chr: CharProps { font: Some(BODY_FONT.into()), size: Some(14.0), kern: Some(1.0), lang: Some("vi-VN".into()), ..chr() },
             default_para: ParaProps {
                 space_after: Some(8.0),
                 space_before: Some(0.0),
@@ -579,16 +579,17 @@ impl StyleSheet {
             quick: true,
             ..p_style()
         });
+        // Vwrite: body text is 14 pt, so the lower headings are never smaller than it.
         let heads: [(f32, f32, f32, Option<bool>, Rgb, &str); 9] = [
             (20.0, 18.0, 4.0, None, HEADING_BLUE, HEADING_FONT),
             (16.0, 8.0, 4.0, None, HEADING_BLUE, HEADING_FONT),
             (14.0, 8.0, 4.0, None, HEADING_BLUE, BODY_FONT),
-            (12.0, 4.0, 2.0, Some(true), HEADING_BLUE, BODY_FONT),
-            (12.0, 4.0, 2.0, None, HEADING_BLUE, BODY_FONT),
-            (12.0, 2.0, 0.0, Some(true), Rgb(0x59, 0x59, 0x59), BODY_FONT),
-            (12.0, 2.0, 0.0, None, Rgb(0x59, 0x59, 0x59), BODY_FONT),
-            (12.0, 0.0, 0.0, Some(true), Rgb(0x27, 0x27, 0x27), BODY_FONT),
-            (12.0, 0.0, 0.0, None, Rgb(0x27, 0x27, 0x27), BODY_FONT),
+            (14.0, 4.0, 2.0, Some(true), HEADING_BLUE, BODY_FONT),
+            (14.0, 4.0, 2.0, None, HEADING_BLUE, BODY_FONT),
+            (14.0, 2.0, 0.0, Some(true), Rgb(0x59, 0x59, 0x59), BODY_FONT),
+            (14.0, 2.0, 0.0, None, Rgb(0x59, 0x59, 0x59), BODY_FONT),
+            (14.0, 0.0, 0.0, Some(true), Rgb(0x27, 0x27, 0x27), BODY_FONT),
+            (14.0, 0.0, 0.0, None, Rgb(0x27, 0x27, 0x27), BODY_FONT),
         ];
         for (i, (size, before, after, italic, c, font)) in heads.into_iter().enumerate() {
             let n = i + 1;

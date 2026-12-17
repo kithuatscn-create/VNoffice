@@ -134,9 +134,9 @@ impl FontRequest {
     }
 }
 
-/// The preview's size: the Size box's points between 6 and 72, else 12.
+/// The preview's size: the Size box's points between 6 and 72, else 14 (Vwrite's default size).
 fn preview_size(size: Option<f64>) -> f32 {
-    size.map(|pt| pt as f32).filter(|pt| pt.is_finite()).unwrap_or(12.0).clamp(6.0, 72.0)
+    size.map(|pt| pt as f32).filter(|pt| pt.is_finite()).unwrap_or(14.0).clamp(6.0, 72.0)
 }
 
 /// Whether automatic text on `paper` is white.

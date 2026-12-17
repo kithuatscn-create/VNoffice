@@ -11,7 +11,9 @@ use craft::ui::layout_components::Stack;
 use craft::ui::menu::MenuItem;
 
 pub(super) fn design(row: &mut RibbonRow<'_>, app: &mut WordApp) {
-    row.group(RibbonGroup::new("Themes", crate::tl!("Themes"), IconId::new("themes").into()), |ui| {
+    // Vwrite: as Word 365, one Document Formatting group: Themes, the style sets, Colors and Fonts as large buttons, then
+    // Paragraph Spacing, Effects and Set as Default.
+    row.group(RibbonGroup::new("Document Formatting", crate::tl!("Document Formatting"), IconId::new("themes").into()), |ui| {
         menu_button(
             ui,
             Button::new(crate::tl!("Themes")).icon(IconId::new("themes")).tooltip(crate::tl!("Themes")).arrangement(Arrangement::Stacked),
@@ -23,13 +25,11 @@ pub(super) fn design(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 }
             },
         );
-    });
-    row.group(RibbonGroup::new("Document Formatting", crate::tl!("Document Formatting"), IconId::new("colors").into()), |ui| {
         super::galleries::style_sets(ui, app);
-        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+        {
             menu_button(
                 ui,
-                Button::new(crate::tl!("Colors")).icon(IconId::new("colors")).tooltip(crate::tl!("Theme Colors")),
+                Button::new(crate::tl!("Colors")).icon(IconId::new("colors")).tooltip(crate::tl!("Theme Colors")).arrangement(Arrangement::Stacked),
                 crate::tl!("Theme Colors"),
                 Some("design.themeColors"),
                 |ui, _| {
@@ -40,7 +40,7 @@ pub(super) fn design(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             );
             menu_button(
                 ui,
-                Button::new(crate::tl!("Fonts")).icon(crate::icons::spec("fonts")).tooltip(crate::tl!("Theme Fonts")),
+                Button::new(crate::tl!("Fonts")).icon(crate::icons::spec("fonts")).tooltip(crate::tl!("Theme Fonts")).arrangement(Arrangement::Stacked),
                 crate::tl!("Theme Fonts"),
                 Some("design.themeFonts"),
                 |ui, _| {
@@ -50,7 +50,7 @@ pub(super) fn design(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                     }
                 },
             );
-        });
+        }
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
             menu_button(
                 ui,
