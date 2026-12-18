@@ -20,6 +20,7 @@ mod context_menu;
 mod design;
 mod draw;
 mod galleries;
+mod header_footer;
 mod home;
 pub(crate) mod insert;
 mod language;
@@ -42,6 +43,7 @@ pub(crate) use common::weight_menu;
 pub(crate) use context_menu::command_menu;
 use design::design;
 use draw::draw;
+use header_footer::{HEADER_FOOTER_TAB, header_footer};
 use home::home;
 use insert::insert;
 #[cfg(test)]
@@ -117,6 +119,24 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) -> RibbonOutput<String> {
         && app.ui.tab == "Outlining"
     {
         app.ui.tab = prev;
+    }
+    // Vwrite: editing a header or footer brings up the Header & Footer tab, as Word does; leaving it goes back to the
+    // tab shown before. The tab shown before is kept with the window's ribbon state in egui's memory.
+    {
+        let key = ui.id().with("vwrite.hf_prev_tab");
+        let prev: Option<String> = ui.ctx().data_mut(|d| d.get_temp::<String>(key));
+        if app.session.in_header_footer() {
+            if prev.is_none() {
+                let shown = app.ui.tab.clone();
+                ui.ctx().data_mut(|d| d.insert_temp(key, shown));
+                app.ui.tab = HEADER_FOOTER_TAB.into();
+            }
+        } else if let Some(prev) = prev {
+            ui.ctx().data_mut(|d| d.remove::<String>(key));
+            if app.ui.tab == HEADER_FOOTER_TAB {
+                app.ui.tab = prev;
+            }
+        }
     }
     // The tabs shown: File, the user's tabs in their order (Customize Ribbon, #379), then the
     // contextual ones (the Outlining tab right after File). A contextual tab (Table, Picture
@@ -250,6 +270,7 @@ fn tab_body(row: &mut RibbonRow<'_>, app: &mut WordApp, tab: &str) {
         "SmartArt Design" => smart_art_design(row, app),
         "Outlining" => outlining(row, app),
         "Chart Design" => chart_design(row, app),
+        HEADER_FOOTER_TAB => header_footer(row, app),
         _ => home(row, app),
     }
 }

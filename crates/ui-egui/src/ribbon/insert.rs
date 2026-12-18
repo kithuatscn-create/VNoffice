@@ -172,72 +172,7 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             .arrangement(Arrangement::Stacked)
             .show(ui);
     });
-    row.group(RibbonGroup::new("Header & Footer", crate::tl!("Header & Footer"), IconId::new("header").into()), |ui| {
-        menu_button(
-            ui,
-            Button::new(crate::tl!("Header")).icon(IconId::new("header")).tooltip(crate::tl!("Header")).arrangement(Arrangement::Stacked),
-            crate::tl!("Header"),
-            Some("insert.header"),
-            |ui, _| {
-                MenuItem::heading(crate::tl!("Built-in")).show(ui);
-                for (label, preset) in [("Blank", "blank"), ("Blank (Three Columns)", "blankThree"), ("Document Title", "title")] {
-                    MenuItem::command(CommandRef::with_params("insert.header", json!({"preset": preset}))).label(crate::tl!(label)).show(ui);
-                }
-                Divider::horizontal().show(ui);
-                for (label, id) in [("Edit Header", "insert.editHeader"), ("Remove Header", "insert.removeHeader")] {
-                    MenuItem::command(CommandRef::with_params(id, json!({}))).label(crate::tl!(label)).show(ui);
-                }
-            },
-        );
-        menu_button(
-            ui,
-            Button::new(crate::tl!("Footer")).icon(IconId::new("footer")).tooltip(crate::tl!("Footer")).arrangement(Arrangement::Stacked),
-            crate::tl!("Footer"),
-            Some("insert.footer"),
-            |ui, _| {
-                MenuItem::heading(crate::tl!("Built-in")).show(ui);
-                for (label, preset) in [("Blank", "blank"), ("Blank (Three Columns)", "blankThree"), ("Page Number", "pageNumber")] {
-                    MenuItem::command(CommandRef::with_params("insert.footer", json!({"preset": preset}))).label(crate::tl!(label)).show(ui);
-                }
-                Divider::horizontal().show(ui);
-                for (label, id) in [("Edit Footer", "insert.editFooter"), ("Remove Footer", "insert.removeFooter")] {
-                    MenuItem::command(CommandRef::with_params(id, json!({}))).label(crate::tl!(label)).show(ui);
-                }
-            },
-        );
-        menu_button(
-            ui,
-            Button::new(crate::tl!("Page\nNumber"))
-                .icon(crate::icons::spec("pageNumber"))
-                .tooltip(crate::tl!("Page Number"))
-                .arrangement(Arrangement::Stacked),
-            crate::tl!("Page Number"),
-            Some("insert.pageNumber"),
-            |ui, _| {
-                // As Word: Top of Page, Bottom of Page and Current Position, each a submenu of plain numbers.
-                for (label, position) in [("Top of Page", "top"), ("Bottom of Page", "bottom")] {
-                    Menu::submenu_row(ui, crate::tl!(label), |ui, _| {
-                        for (n, align) in [("Plain Number 1", "left"), ("Plain Number 2", "center"), ("Plain Number 3", "right")] {
-                            MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": position, "align": align})))
-                                .label(crate::tl!(n))
-                                .show(ui);
-                        }
-                        MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": position, "format": "x of y"})))
-                            .label(crate::tl!("Page X of Y"))
-                            .show(ui);
-                    });
-                }
-                Menu::submenu_row(ui, crate::tl!("Current Position"), |ui, _| {
-                    MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": "current"})))
-                        .label(crate::tl!("Plain Number"))
-                        .show(ui);
-                });
-                MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "pageNumbers"})))
-                    .label(crate::tl!("Format Page Numbers…"))
-                    .show(ui);
-            },
-        );
-    });
+    row.group(RibbonGroup::new("Header & Footer", crate::tl!("Header & Footer"), IconId::new("header").into()), |ui| header_footer_menus(ui));
     row.group(RibbonGroup::new("Text", crate::tl!("Text"), crate::icons::spec("textBox")), |ui| {
         Button::command(CommandRef::with_params("insert.textBox", json!({})))
             .label(crate::tl!("Text\nBox"))
@@ -342,6 +277,75 @@ const DEFAULT_SYMBOLS: &[(char, &str)] = &[
     ('\u{2014}', "EM DASH"),
     ('\u{2026}', "HORIZONTAL ELLIPSIS"),
 ];
+
+/// The Header, Footer and Page Number menu buttons: Insert's Header & Footer group, and the first group of the
+/// contextual Header & Footer tab (Vwrite), as in Word.
+pub(super) fn header_footer_menus(ui: &mut Ui) {
+    menu_button(
+        ui,
+        Button::new(crate::tl!("Header")).icon(IconId::new("header")).tooltip(crate::tl!("Header")).arrangement(Arrangement::Stacked),
+        crate::tl!("Header"),
+        Some("insert.header"),
+        |ui, _| {
+            MenuItem::heading(crate::tl!("Built-in")).show(ui);
+            for (label, preset) in [("Blank", "blank"), ("Blank (Three Columns)", "blankThree"), ("Document Title", "title")] {
+                MenuItem::command(CommandRef::with_params("insert.header", json!({"preset": preset}))).label(crate::tl!(label)).show(ui);
+            }
+            Divider::horizontal().show(ui);
+            for (label, id) in [("Edit Header", "insert.editHeader"), ("Remove Header", "insert.removeHeader")] {
+                MenuItem::command(CommandRef::with_params(id, json!({}))).label(crate::tl!(label)).show(ui);
+            }
+        },
+    );
+    menu_button(
+        ui,
+        Button::new(crate::tl!("Footer")).icon(IconId::new("footer")).tooltip(crate::tl!("Footer")).arrangement(Arrangement::Stacked),
+        crate::tl!("Footer"),
+        Some("insert.footer"),
+        |ui, _| {
+            MenuItem::heading(crate::tl!("Built-in")).show(ui);
+            for (label, preset) in [("Blank", "blank"), ("Blank (Three Columns)", "blankThree"), ("Page Number", "pageNumber")] {
+                MenuItem::command(CommandRef::with_params("insert.footer", json!({"preset": preset}))).label(crate::tl!(label)).show(ui);
+            }
+            Divider::horizontal().show(ui);
+            for (label, id) in [("Edit Footer", "insert.editFooter"), ("Remove Footer", "insert.removeFooter")] {
+                MenuItem::command(CommandRef::with_params(id, json!({}))).label(crate::tl!(label)).show(ui);
+            }
+        },
+    );
+    menu_button(
+        ui,
+        Button::new(crate::tl!("Page\nNumber"))
+            .icon(crate::icons::spec("pageNumber"))
+            .tooltip(crate::tl!("Page Number"))
+            .arrangement(Arrangement::Stacked),
+        crate::tl!("Page Number"),
+        Some("insert.pageNumber"),
+        |ui, _| {
+            // As Word: Top of Page, Bottom of Page and Current Position, each a submenu of plain numbers.
+            for (label, position) in [("Top of Page", "top"), ("Bottom of Page", "bottom")] {
+                Menu::submenu_row(ui, crate::tl!(label), |ui, _| {
+                    for (n, align) in [("Plain Number 1", "left"), ("Plain Number 2", "center"), ("Plain Number 3", "right")] {
+                        MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": position, "align": align})))
+                            .label(crate::tl!(n))
+                            .show(ui);
+                    }
+                    MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": position, "format": "x of y"})))
+                        .label(crate::tl!("Page X of Y"))
+                        .show(ui);
+                });
+            }
+            Menu::submenu_row(ui, crate::tl!("Current Position"), |ui, _| {
+                MenuItem::command(CommandRef::with_params("insert.pageNumber", json!({"position": "current"})))
+                    .label(crate::tl!("Plain Number"))
+                    .show(ui);
+            });
+            MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "pageNumbers"})))
+                .label(crate::tl!("Format Page Numbers…"))
+                .show(ui);
+        },
+    );
+}
 
 /// A symbol's hover text: its Unicode name and code point (the code point alone, with its block, for a character
 /// not named above), then its font when it has one.

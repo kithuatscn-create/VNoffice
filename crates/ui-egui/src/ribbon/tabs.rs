@@ -141,6 +141,10 @@ pub fn contextual_tabs(s: &wordcraft_engine::Session) -> Vec<&'static str> {
     if has_chart_selected(s) {
         tabs.push("Chart Design");
     }
+    // Vwrite: editing a header or footer (Word's contextual Header & Footer tab).
+    if s.in_header_footer() {
+        tabs.push("Header & Footer");
+    }
     // Editing an equation.
     if s.math.is_some() {
         tabs.push("Equation");

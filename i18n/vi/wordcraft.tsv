@@ -538,3 +538,77 @@
 	These settings can't be applied yet.	Chưa thể áp dụng các cài đặt này.
 	These settings can't be applied: {error}	Không thể áp dụng các cài đặt này: {error}
 	Applies at next launch.	Có hiệu lực từ lần khởi động tiếp theo.
+# Vwrite 0.2.6: Header & Footer tab, numbering (Set Numbering Value, Define New Number Format, Continue Numbering)
+	Navigation	Dẫn hướng
+	Date &\nTime	Ngày &\nGiờ
+	Date & Time	Ngày & Giờ
+	Document\nInfo	Thông tin\nTài liệu
+	Document Info	Thông tin Tài liệu
+	Author	Tác giả
+	File Name	Tên Tệp
+	File Path	Đường dẫn Tệp
+	Document Title	Tiêu đề Tài liệu
+	Go to\nHeader	Đi tới\nĐầu trang
+	Go to Header	Đi tới Đầu trang
+	Go to\nFooter	Đi tới\nChân trang
+	Go to Footer	Đi tới Chân trang
+	Link to Previous	Liên kết đến Trước
+	Different First Page	Trang Đầu tiên Khác
+	Different Odd & Even Pages	Trang Chẵn & Lẻ Khác
+	Header from Top:	Đầu trang từ Trên:
+	Footer from Bottom:	Chân trang từ Dưới:
+	Type a distance in any unit, such as 1.25 cm or 0.5 in.	Nhập khoảng cách theo đơn vị bất kỳ, ví dụ 1,25 cm hoặc 0,5 in.
+	Close Header\nand Footer	Đóng Đầu trang\nvà Chân trang
+	Close Header and Footer	Đóng Đầu trang và Chân trang
+	Define New Number Format…	Xác định Định dạng Số Mới…
+	Set Numbering Value…	Đặt Giá trị Đánh số…
+	Continue Numbering	Tiếp tục Đánh số
+	Set Numbering Value	Đặt Giá trị Đánh số
+	Start new list	Bắt đầu danh sách mới
+	Continue from previous list	Tiếp tục từ danh sách trước
+	Set value to:	Đặt giá trị thành:
+	Define New Number Format	Xác định Định dạng Số Mới
+	Number style:	Kiểu số:
+	Number format:	Định dạng số:
+	Start at:	Bắt đầu tại:
+	%1 stands for the number, such as Question %1: or (%1)	%1 là vị trí của số, ví dụ: Câu %1: hoặc (%1)
+# Vwrite 0.2.6: Position gallery, Layout dialog, Margins measurements, Suppress for Current Paragraph
+	Margins Normal	Bình thường
+	Last Custom Setting	Thiết đặt Tùy chỉnh Lần cuối
+	Top: {top}  Bottom: {bottom}  Left: {left}  Right: {right}	Trên: {top}  Dưới: {bottom}  Trái: {left}  Phải: {right}
+	Top: {top}  Bottom: {bottom}  Inside: {left}  Outside: {right}	Trên: {top}  Dưới: {bottom}  Trong: {left}  Ngoài: {right}
+	Suppress for Current Paragraph	Chặn cho Đoạn văn Hiện tại
+	Position Object	Định vị Đối tượng
+	In Line with Text	Cùng dòng với Văn bản
+	With Text Wrapping	Có Ngắt dòng Văn bản
+	Top Left	Trên cùng Bên trái
+	Top Center	Trên cùng Ở giữa
+	Top Right	Trên cùng Bên phải
+	Middle Left	Giữa Bên trái
+	Middle Center	Giữa Ở giữa
+	Middle Right	Giữa Bên phải
+	Bottom Left	Dưới cùng Bên trái
+	Bottom Center	Dưới cùng Ở giữa
+	Bottom Right	Dưới cùng Bên phải
+	More Layout Options…	Tùy chọn Bố trí Khác…
+	Bring Forward	Đưa Lên trên
+	Send Backward	Đưa Xuống dưới
+	Selection Pane	Ngăn Lựa chọn
+	Absolute position	Vị trí tuyệt đối
+	Centered	Giữa
+	Horizontal	Ngang
+	Vertical	Dọc
+	Alignment	Căn chỉnh
+	Absolute position to the right of Margin	Vị trí tuyệt đối bên phải Lề
+	Absolute position below Margin	Vị trí tuyệt đối bên dưới Lề
+	Move object with text	Di chuyển đối tượng cùng văn bản
+	Wrapping style	Kiểu ngắt dòng
+	Wrap text	Ngắt dòng văn bản
+	Both sides	Cả hai bên
+	Left only	Chỉ bên trái
+	Right only	Chỉ bên phải
+	Largest only	Chỉ bên rộng nhất
+	Rotation:	Xoay:
+	Text Wrapping	Ngắt dòng Văn bản
+	Layout Size	Kích thước
+	Select a picture, shape or text box first.	Hãy chọn một ảnh, hình hoặc hộp văn bản trước.
