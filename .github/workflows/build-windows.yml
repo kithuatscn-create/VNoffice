@@ -98,15 +98,20 @@ jobs:
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: vwrite-v0.2.5
-          name: Vwrite 0.2.5
+          tag_name: vwrite-v0.2.6
+          name: Vwrite 0.2.6
           target_commitish: vwrite
           make_latest: true
           files: Vwrite-windows-x64-portable.zip
           body: |
-            Vwrite 0.2.5 — trình soạn thảo văn bản giao diện tiếng Việt (bản dựng Windows x64 portable).
+            Vwrite 0.2.6 — trình soạn thảo văn bản giao diện tiếng Việt (bản dựng Windows x64 portable).
 
-            Mới trong 0.2.5: đổi tên người dùng mặc định cũ 'WordCraft User' thành 'Vwrite User', Việt hóa nút Đặt lại Mục, thay các chữ WordCraft còn sót bằng Vwrite.
+            Mới trong 0.2.6:
+            - Tab ngữ cảnh "Đầu trang & Chân trang" tự hiện khi sửa đầu/chân trang (như Word 365): Đầu trang, Chân trang, Số Trang, Ngày & Giờ, Thông tin Tài liệu, Ảnh, Đi tới Đầu trang/Chân trang, Trước đó/Tiếp theo, Liên kết đến Trước, Trang Đầu tiên Khác, Trang Chẵn & Lẻ Khác, Đầu trang từ Trên/Chân trang từ Dưới, Đóng Đầu trang và Chân trang.
+            - Đánh số: thêm Xác định Định dạng Số Mới…, Đặt Giá trị Đánh số… và Tiếp tục Đánh số.
+            - Vị trí: bộ chọn 9 vị trí (Trên cùng Bên trái … Dưới cùng Bên phải) và Tùy chọn Bố trí Khác…; hộp thoại Bố trí có 3 tab Vị trí, Ngắt dòng Văn bản, Kích thước; tab Định dạng Ảnh có thêm Đưa Lên trên, Đưa Xuống dưới, Ngăn Lựa chọn.
+            - Thiết lập Trang chia 3 tab Lề | Giấy | Bố trí, có Áp dụng cho (Phần này / Từ điểm này trở đi / Toàn bộ tài liệu), Bắt đầu phần, Từ cạnh, Số Dòng và Đặt làm Mặc định.
+            - Lề: mọi mẫu đều ghi số đo, thêm Thiết đặt Tùy chỉnh Lần cuối; Số Dòng có thêm Chặn cho Đoạn văn Hiện tại.
 
             Tải `Vwrite-windows-x64-portable.zip`, giải nén và chạy `Vwrite.exe`. Bản dựng chưa ký số:
             nếu Windows SmartScreen cảnh báo, chọn "Thông tin thêm" › "Vẫn chạy".
