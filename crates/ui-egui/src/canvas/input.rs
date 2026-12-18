@@ -1,9 +1,9 @@
 use std::sync::Arc;
 
 use craft::behavior::CursorIcon;
-use craft::behavior::cursor::{Cursor, PaintedCursor};
+use craft::behavior::cursor::Cursor;
 use craft::behavior::value::CancelReason;
-use craft::host::target::{Os, Runtime, ShellInfo};
+use craft::host::target::{Os, ShellInfo};
 use craft::pages::ui::{PageBody, PlacedPage};
 use craft::ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolPath, ToolPointer};
 use craft::ui::primitives::Draw;
@@ -57,10 +57,11 @@ fn apply_format_painter(app: &mut WordApp) {
     }
 }
 
-/// The text cursor a `ShellInfo` uses over page text: native Windows paints its own I-beam so it
-/// contrasts with dark pages, while other native shells and Web shells use the system text cursor.
-pub(crate) fn text_cursor(shell: &ShellInfo) -> Cursor {
-    if shell.os == Os::Windows && shell.runtime == Runtime::Native { Cursor::Painted(PaintedCursor::IBeam) } else { Cursor::System(CursorIcon::Text) }
+/// The text cursor over page text: the system I-beam on every shell, as Word does. Vwrite 0.2.4:
+/// the painted I-beam (hidden OS cursor + a beam drawn each frame) trailed the real mouse by a
+/// frame or more; the system cursor is a hardware cursor and follows the mouse with no lag.
+pub(crate) fn text_cursor(_shell: &ShellInfo) -> Cursor {
+    Cursor::System(CursorIcon::Text)
 }
 
 /// The page's text tool: selection, caret placement and the page's editor input of one pass. Built
