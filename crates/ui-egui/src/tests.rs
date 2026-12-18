@@ -2519,11 +2519,10 @@ fn clicks_on_ribbon_and_status_bar_chrome_keep_typing_in_the_document() {
     assert_eq!(body_text(h.state()), before, "typing went into the font size box, not the page");
 }
 
-/// #7757: Windows draws its system text I-beam in white over the app's surface, so the ribbon's font
-/// fields looked cursorless there. Like the page, the font size box must ask for craft's painted
-/// I-beam on a native Windows shell; other shells keep the system text cursor.
+/// Vwrite 0.2.4: the painted I-beam trailed the mouse on Windows, so the ribbon's font size box, like the page,
+/// asks for the system (hardware) text I-beam on every shell, native Windows included.
 #[test]
-fn the_ribbon_font_size_box_shows_a_painted_ibeam_on_windows() {
+fn the_ribbon_font_size_box_shows_the_system_ibeam_on_windows() {
     use craft::host::target::{Caps, Os, Runtime, ShellInfo};
     use craft::ui::InstallSpec;
     use egui::accesskit::Role;
@@ -2545,11 +2544,11 @@ fn the_ribbon_font_size_box_shows_a_painted_ibeam_on_windows() {
     };
 
     let win = hover_font_size(Os::Windows);
-    assert!(win.output().platform_output.cursor_image.is_some(), "the font size box asks for the painted I-beam on Windows native");
+    assert_eq!(win.output().platform_output.cursor_icon, egui::CursorIcon::Text, "the font size box asks for the system I-beam on Windows native");
     assert_eq!(
         craft::ui::runtime::cursor::current(&win.ctx),
-        Some(craft::behavior::cursor::Cursor::Painted(craft::behavior::cursor::PaintedCursor::IBeam)),
-        "the font size box asks for the painted I-beam"
+        Some(craft::behavior::cursor::Cursor::System(craft::behavior::cursor::CursorIcon::Text)),
+        "the font size box asks for the system I-beam"
     );
 
     let linux = hover_font_size(Os::Linux);

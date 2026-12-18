@@ -694,7 +694,7 @@ fn selection_bar_of_a_right_to_left_paragraph_is_on_the_right() {
 /// back once the painter is off. The selection bar keeps its arrow while it is armed.
 #[test]
 fn an_armed_format_painter_changes_the_pointer() {
-    use craft::behavior::cursor::{Cursor, CursorIcon, PaintedCursor};
+    use craft::behavior::cursor::{Cursor, CursorIcon};
     let mut a = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::new()), Default::default());
     a.run("text.insert", json!({"text": "Paint this formatting"})).unwrap();
     a.run("view.commentsPane", json!({"value": false})).unwrap();
@@ -721,13 +721,8 @@ fn an_armed_format_painter_changes_the_pointer() {
         h.app_frame();
         craft::ui::runtime::cursor::current(&h.ctx)
     };
-    // The shell the harness runs with decides whether the I-beam is painted (a native Windows shell) or the system's.
-    let painted = {
-        let env = craft::ui::runtime::env::Env::of_root(&h.ctx);
-        let shell = env.view().shell();
-        shell.os == craft::host::target::Os::Windows && shell.runtime == craft::host::target::Runtime::Native
-    };
-    let text = if painted { Cursor::Painted(PaintedCursor::IBeam) } else { Cursor::System(CursorIcon::Text) };
+    // Vwrite 0.2.4: every shell, native Windows included, shows the system (hardware) text I-beam.
+    let text = Cursor::System(CursorIcon::Text);
     assert_eq!(cursor_after(&mut h, None, over_text), Some(text.clone()), "no painter yet");
     assert_eq!(cursor_after(&mut h, Some("edit.formatPainter"), over_text), Some(Cursor::System(CursorIcon::Copy)), "armed");
     assert_eq!(cursor_after(&mut h, Some("edit.formatPainter"), over_text), Some(text), "turned off");
@@ -1366,7 +1361,7 @@ fn a_handled_press_skips_the_link_tooltip() {
 /// precedence).
 #[test]
 fn holding_command_over_a_link_shows_the_hand_cursor() {
-    use craft::behavior::cursor::{Cursor, CursorIcon, PaintedCursor};
+    use craft::behavior::cursor::{Cursor, CursorIcon};
     use egui::{Event, Modifiers};
     let mut a = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::from_text("See here")), Default::default());
     a.run("select.text", json!({"text": "here"})).unwrap();
@@ -1387,12 +1382,8 @@ fn holding_command_over_a_link_shows_the_hand_cursor() {
     };
     let over_plain = caret_at(&mut h, 1);
     let over_link = caret_at(&mut h, 5);
-    let painted = {
-        let env = craft::ui::runtime::env::Env::of_root(&h.ctx);
-        let shell = env.view().shell();
-        shell.os == craft::host::target::Os::Windows && shell.runtime == craft::host::target::Runtime::Native
-    };
-    let text = if painted { Cursor::Painted(PaintedCursor::IBeam) } else { Cursor::System(CursorIcon::Text) };
+    // Vwrite 0.2.4: every shell, native Windows included, shows the system (hardware) text I-beam.
+    let text = Cursor::System(CursorIcon::Text);
     let cursor_at = |h: &mut H, at: Pos2, mods: Modifiers| -> Option<Cursor> {
         h.event(Event::ModifiersChanged(mods));
         h.event(Event::PointerMoved(at));
@@ -3227,7 +3218,7 @@ fn entering_a_text_box_beside_an_inline_picture_keeps_review_open() {
 /// text links (which Ctrl/⌘+Shift+click follows) and on plain Ctrl/⌘.
 #[test]
 fn ctrl_shift_inside_linked_text_box_shows_text_cursor() {
-    use craft::behavior::cursor::{Cursor, CursorIcon, PaintedCursor};
+    use craft::behavior::cursor::{Cursor, CursorIcon};
 
     let mut a = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::new()), Default::default());
     a.run("insert.textBox", json!({"text": "Plain inner"})).unwrap();
@@ -3258,12 +3249,8 @@ fn ctrl_shift_inside_linked_text_box_shows_text_cursor() {
     let over_inner =
         page_to_screen(h.state_mut(), inner_caret.page, inner_caret.x, inner_caret.top + inner_caret.height / 2.0).expect("inner on screen");
 
-    let painted = {
-        let env = craft::ui::runtime::env::Env::of_root(&h.ctx);
-        let shell = env.view().shell();
-        shell.os == craft::host::target::Os::Windows && shell.runtime == craft::host::target::Runtime::Native
-    };
-    let text = if painted { Cursor::Painted(PaintedCursor::IBeam) } else { Cursor::System(CursorIcon::Text) };
+    // Vwrite 0.2.4: every shell, native Windows included, shows the system (hardware) text I-beam.
+    let text = Cursor::System(CursorIcon::Text);
     let cursor_at = |h: &mut H, pos: Pos2, mods: egui::Modifiers| {
         h.event(egui::Event::ModifiersChanged(mods));
         h.event(egui::Event::PointerMoved(pos));
@@ -4024,12 +4011,12 @@ fn context_menu_spelling_suggestion_returns_focus_when_opened_unfocused() {
 /// `PageTextTool::cursor` delegates painted I-beam colour and rasterisation to `craft`, and
 /// `craft::ui::runtime::cursor::current` exposes only `Option<Cursor>` (not the drawn colour).
 /// Deliberately expects `Cursor::System(CursorIcon::Default)` (arrow) off the page: on native
-/// Windows, hovering text on a dark page selects `PaintedCursor::IBeam`, while hovering off the
+/// Windows, hovering text on a dark page shows the system text I-beam (Vwrite 0.2.4), while hovering off the
 /// page (in the gap between pages or outside the page edge, with Hide White Space off or on)
 /// falls back to the default arrow.
 #[test]
 fn i_beam_over_page_and_arrow_off_page() {
-    use craft::behavior::cursor::{Cursor, CursorIcon as BehaviorCursorIcon, PaintedCursor};
+    use craft::behavior::cursor::{Cursor, CursorIcon as BehaviorCursorIcon};
     use craft::host::target::{Os, Runtime, ShellInfo};
     use craft::ui::InstallSpec;
     use std::sync::Arc;
@@ -4062,12 +4049,12 @@ fn i_beam_over_page_and_arrow_off_page() {
         craft::ui::runtime::cursor::current(&h.ctx)
     };
 
-    // Native Windows selects the painted I-beam over the page and the default arrow off the page.
+    // Native Windows shows the system I-beam over the page and the default arrow off the page.
     let shown = h.state().canvas.shown.pages.clone();
     assert!(shown.len() > 1, "two pages shown");
     let (p0, p1) = (&shown[0], &shown[1]);
     assert!(p1.rect.min.y > p0.rect.max.y, "pages are stacked vertically with a gap between them");
-    assert_eq!(cursor_at(&mut h, p0.rect.center()), Some(Cursor::Painted(PaintedCursor::IBeam)), "on the dark page");
+    assert_eq!(cursor_at(&mut h, p0.rect.center()), Some(Cursor::System(BehaviorCursorIcon::Text)), "on the dark page");
 
     let gap = egui::pos2(p0.rect.center().x, (p0.rect.max.y + p1.rect.min.y) / 2.0);
     assert!(!shown.iter().any(|p| p.rect.contains(gap)), "gap point lies outside every page rect");
@@ -4078,7 +4065,7 @@ fn i_beam_over_page_and_arrow_off_page() {
 
     // With Hide White Space on, page rects overlap across the cut margins (eliminating the
     // inter-page rect gap, leaving only a thin seam between visible bands). Hovering page 1's
-    // text band or the hairline seam keeps the painted I-beam, while hovering off the page edge
+    // text band or the hairline seam keeps the system I-beam, while hovering off the page edge
     // falls back to the default arrow.
     assert!(h.state_mut().run("view.hideWhiteSpace", json!({"value": true})).is_ok());
     h.app_frame();
@@ -4094,18 +4081,18 @@ fn i_beam_over_page_and_arrow_off_page() {
     assert!(p0.rect.contains(seam) && p1.rect.contains(seam), "seam lies inside overlapping page rects");
     let body0 = layout.pages[0].body;
     let on_body = p0.to_screen(craft::behavior::kurbo::Point::new(f64::from(body0.x + body0.w / 2.0), f64::from(body0.bottom() - 20.0)));
-    assert_eq!(cursor_at(&mut h, on_body), Some(Cursor::Painted(PaintedCursor::IBeam)), "on page 1's text area");
-    assert_eq!(cursor_at(&mut h, seam), Some(Cursor::Painted(PaintedCursor::IBeam)), "on the hairline seam between cut margins");
+    assert_eq!(cursor_at(&mut h, on_body), Some(Cursor::System(BehaviorCursorIcon::Text)), "on page 1's text area");
+    assert_eq!(cursor_at(&mut h, seam), Some(Cursor::System(BehaviorCursorIcon::Text)), "on the hairline seam between cut margins");
     let off_page = egui::pos2(p0.rect.min.x - 20.0, p0.rect.center().y);
     assert_eq!(cursor_at(&mut h, off_page), Some(Cursor::System(BehaviorCursorIcon::Default)), "off the page edge with Hide White Space");
 }
 
 #[test]
-fn text_cursor_by_shell_uses_painted_ibeam_only_on_native_windows() {
-    use craft::behavior::cursor::{Cursor, CursorIcon as BehaviorCursorIcon, PaintedCursor};
+fn text_cursor_is_the_system_ibeam_on_every_shell() {
+    use craft::behavior::cursor::{Cursor, CursorIcon as BehaviorCursorIcon};
     use craft::host::target::{Os, Runtime, ShellInfo};
 
-    assert_eq!(super::input::text_cursor(&ShellInfo::default().os(Os::Windows).runtime(Runtime::Native)), Cursor::Painted(PaintedCursor::IBeam));
+    assert_eq!(super::input::text_cursor(&ShellInfo::default().os(Os::Windows).runtime(Runtime::Native)), Cursor::System(BehaviorCursorIcon::Text));
     assert_eq!(super::input::text_cursor(&ShellInfo::default().os(Os::Linux).runtime(Runtime::Native)), Cursor::System(BehaviorCursorIcon::Text));
     assert_eq!(super::input::text_cursor(&ShellInfo::default().os(Os::Windows).runtime(Runtime::Web)), Cursor::System(BehaviorCursorIcon::Text));
 }

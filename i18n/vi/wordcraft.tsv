@@ -525,3 +525,16 @@
 	Bullet Library	Thư viện Dấu đầu dòng
 	Restart at 1	Bắt đầu lại từ 1
 	In Words	Thành chữ
+# Preferences window (craft-ui PreferencesWords): Reset Section and its neighbours.
+	Reset Section	Đặt lại Mục
+	Search settings	Tìm kiếm cài đặt
+	Clear search	Xóa tìm kiếm
+	No matching settings	Không có cài đặt phù hợp
+	These settings aren't available yet.	Các cài đặt này chưa có sẵn.
+	Prev	Trước
+	{n} match	{n} kết quả
+	{n} matches	{n} kết quả
+	Hex color	Màu Hex
+	These settings can't be applied yet.	Chưa thể áp dụng các cài đặt này.
+	These settings can't be applied: {error}	Không thể áp dụng các cài đặt này: {error}
+	Applies at next launch.	Có hiệu lực từ lần khởi động tiếp theo.

@@ -30,7 +30,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"style": string (id or name), "scope"?: "document" (this document only) | "new" (this document and all new documents based on the Normal template; the default)} — the style, with the styles it is based on, its next and linked styles and the lists it uses, saved for new documents ("document" changes nothing)"#)
             .pure(),
         CommandSpec::new("defaults.reset", "Reset Default Formatting", "File › Options › Advanced", reset)
-            .params(r#"{} — deletes the Normal template: new documents use WordCraft's built-in formatting again. Can't be undone. Open documents don't change."#)
+            .params(r#"{} — deletes the Normal template: new documents use Vwrite's built-in formatting again. Can't be undone. Open documents don't change."#)
             .pure(),
     ]
 }
@@ -184,7 +184,7 @@ fn apply_guarded(s: &mut Session, d: &mut Document, apply: impl FnOnce(&mut Docu
     }
     *d = backup;
     log::warn!("Normal template couldn't be applied (it panicked); using the document without it");
-    s.status = "The Normal template couldn't be applied, so this document uses WordCraft's built-in formatting.".into();
+    s.status = "The Normal template couldn't be applied, so this document uses Vwrite's built-in formatting.".into();
     false
 }
 

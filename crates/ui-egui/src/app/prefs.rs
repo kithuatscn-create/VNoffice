@@ -53,11 +53,16 @@ impl WordApp {
         if let Some(author) = self.ui.author.take()
             && (author.is_empty() || !author.trim().is_empty())
         {
-            self.session.author = author;
+            // Vwrite: settings saved by WordCraft or Vwrite before 0.2.2 hold its old default name; it becomes the
+            // Vwrite default. A name the user typed is kept as it is.
+            self.session.author = if author == "WordCraft User" { String::from("Vwrite User") } else { author };
         }
         // Vwrite: saved initials win; with none saved, the default user keeps its default initials ("VW") and a name of the
-        // user's own takes the initials of its words.
-        let initials: String = std::mem::take(&mut self.ui.initials).chars().take(wordcraft_engine::cmd::options::MAX_INITIALS_CHARS).collect();
+        // user's own takes the initials of its words. The old default initials ("WU") of the old default name become "VW".
+        let mut initials: String = std::mem::take(&mut self.ui.initials).chars().take(wordcraft_engine::cmd::options::MAX_INITIALS_CHARS).collect();
+        if initials == "WU" && self.session.author == "Vwrite User" {
+            initials = String::from("VW");
+        }
         if !initials.trim().is_empty() || self.session.author != "Vwrite User" {
             self.session.initials = initials;
         }

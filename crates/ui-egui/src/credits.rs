@@ -73,7 +73,7 @@ pub fn about_info() -> AboutInfo {
 }
 
 /// Vwrite's release number (the GitHub release `vwrite-v…`), shown in About.
-pub const VWRITE_VERSION: &str = "0.2.4";
+pub const VWRITE_VERSION: &str = "0.2.5";
 
 /// The About tab's three lines for `identity`: (name, blurb, version line). A Nightly window's
 /// are English only: they are not one of the stable catalogs' strings.
