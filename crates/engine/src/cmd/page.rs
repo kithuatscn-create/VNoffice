@@ -57,6 +57,13 @@ pub fn specs() -> Vec<CommandSpec> {
             with_sect(s, |x| x.valign = va)
         })
         .params(r#"{"value": "top|center|justify|bottom"} (also both|justified; anything else is top). Justified shares each page's spare room between its paragraphs and tables"#),
+        // Vwrite: Page Setup › Layout › Section start.
+        CommandSpec::new("layout.sectionStart", "Section Start", "Layout › Page Setup › Layout", |s, v| {
+            let start: SectionStart =
+                serde_json::from_value(v.get("value").cloned().unwrap_or(json!("nextPage"))).map_err(|e| CmdError::Params(e.to_string()))?;
+            with_sect(s, |x| x.start = start)
+        })
+        .params(r#"{"value": "nextPage|continuous|evenPage|oddPage|nextColumn"}"#),
         CommandSpec::new("layout.sectionRtl", "Right-to-Left Section", "Layout › Page Setup", |s, v| {
             let on = p::bool(v, "value").unwrap_or(!sect(s).rtl);
             with_sect(s, |x| x.rtl = on)

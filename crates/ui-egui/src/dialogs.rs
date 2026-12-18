@@ -22,7 +22,11 @@ mod link;
 mod macros;
 mod mailings;
 pub(crate) mod merge_dialogs;
+// Vwrite: the one-page Page Setup form is kept for its paper/margins ordering (`page_layout_commands`); the
+// three-tab dialog in `page_setup_tabs` is what opens.
+#[allow(dead_code)]
 mod page_setup;
+mod page_setup_tabs;
 mod paragraph;
 mod paste_special;
 mod phonetic;
@@ -72,7 +76,8 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         "defineList" | "trackChangesOptions" => dialogs_lists::open(app, name, params, parent),
         "dateTime" | "columns" | "symbol" | "specialCharacters" | "field" | "insertSmartArt" | "changeChartType" | "insertChart" | "chartData"
         | "dropCap" => dialogs_insert::open(app, name, params, parent),
-        "pageSetup" => page_setup::open(app, name, params, parent),
+        // Vwrite: Word's three-tab Page Setup (Margins | Paper | Layout) replaces the one-page form.
+        "pageSetup" => page_setup_tabs::open(app, name, params, parent),
         // Vwrite: Word's Layout dialog (Position, Text Wrapping, Size) for the selected object.
         "layoutOptions" => layout_options::open(app, name, params, parent),
         "link" => link::open(app, name, params, parent),

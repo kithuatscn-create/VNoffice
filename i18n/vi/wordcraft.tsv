@@ -612,3 +612,19 @@
 	Text Wrapping	Ngắt dòng Văn bản
 	Layout Size	Kích thước
 	Select a picture, shape or text box first.	Hãy chọn một ảnh, hình hoặc hộp văn bản trước.
+# Vwrite 0.2.6: Page Setup in three tabs (Lề | Giấy | Bố trí)
+	Gutter:	Rãnh đóng gáy:
+	Multiple pages:	Nhiều trang:
+	Normal pages	Bình thường
+	Paper size	Khổ giấy
+	New page	Trang mới
+	Even page	Trang chẵn
+	Odd page	Trang lẻ
+	Section	Phần
+	Section start:	Bắt đầu phần:
+	Different odd and even	Chẵn và lẻ khác nhau
+	Different first page	Trang đầu tiên khác
+	From edge: Header:	Từ cạnh: Đầu trang:
+	From edge: Footer:	Từ cạnh: Chân trang:
+	This point forward	Từ điểm này trở đi
+	Set As Default for new documents	Đặt làm Mặc định cho tài liệu mới
