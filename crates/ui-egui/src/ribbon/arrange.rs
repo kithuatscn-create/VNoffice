@@ -137,3 +137,29 @@ pub(super) fn align_menu(ui: &mut Ui) {
         }
     });
 }
+
+/// Vwrite: Arrange › Position as in Word: In Line with Text, the nine places on the page With Text Wrapping (each runs
+/// `arrange.position` with its preset), then More Layout Options… (the Layout dialog).
+pub(super) fn position_menu(ui: &mut Ui) {
+    let face = Button::new(tl!("Position")).icon(IconId::new("position")).tooltip(tl!("Position Object")).arrangement(Arrangement::Stacked);
+    menu_button(ui, face, tl!("Position"), Some("arrange.position"), |ui, _| {
+        MenuItem::heading(tl!("In Line with Text")).show(ui);
+        MenuItem::command(CommandRef::with_params("arrange.wrap", json!({"wrap": "inline"}))).label(tl!("In Line with Text")).show(ui);
+        MenuItem::heading(tl!("With Text Wrapping")).show(ui);
+        for (label, preset) in [
+            ("Top Left", "topLeft"),
+            ("Top Center", "topCenter"),
+            ("Top Right", "topRight"),
+            ("Middle Left", "middleLeft"),
+            ("Middle Center", "middleCenter"),
+            ("Middle Right", "middleRight"),
+            ("Bottom Left", "bottomLeft"),
+            ("Bottom Center", "bottomCenter"),
+            ("Bottom Right", "bottomRight"),
+        ] {
+            MenuItem::command(CommandRef::with_params("arrange.position", json!({ "preset": preset }))).label(tl!(label)).show(ui);
+        }
+        Divider::horizontal().show(ui);
+        MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "layoutOptions"}))).label(tl!("More Layout Options…")).show(ui);
+    });
+}

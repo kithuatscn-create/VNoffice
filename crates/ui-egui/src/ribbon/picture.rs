@@ -10,7 +10,7 @@ use craft::ui::runtime::env::UnitKind;
 use craft::ui::style::TypeRole;
 use craft::ui::text::{NumberField, TextField};
 
-use super::arrange::{align_menu, group_menu, rotate_menu, rotation_field, wrap_menu};
+use super::arrange::{align_menu, group_menu, position_menu, rotate_menu, rotation_field, wrap_menu};
 use wordcraft_engine::cmd::objects::drawn_frame_size;
 
 use super::common::{menu_button, size_field};
@@ -130,13 +130,21 @@ pub(super) fn picture_format(row: &mut RibbonRow<'_>, app: &mut WordApp) {
         return;
     }
     alt_text_group(row);
+    // Vwrite: Word's Arrange group: Position, Wrap Text, Bring Forward, Send Backward, Selection Pane, Align, Group, Rotate.
     row.group(RibbonGroup::new("picture.arrange", tl!("Arrange"), IconId::new("wordcraft.more").into()), |ui| {
-        Button::command(CommandRef::new("arrange.position")).icon(IconId::new("position")).arrangement(Arrangement::Stacked).show(ui);
+        position_menu(ui);
         wrap_menu(ui, app);
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
-            rotate_menu(ui);
-            align_menu(ui);
-            group_menu(ui, app);
+            Button::command(CommandRef::new("arrange.bringForward")).icon(IconId::new("bringForward")).show(ui);
+            Button::command(CommandRef::new("arrange.sendBackward")).icon(IconId::new("sendBackward")).show(ui);
+            Button::command(CommandRef::new("arrange.selectionPane")).icon(IconId::new("selectionPane")).show(ui);
+        });
+        super::common::icon_only(ui, |ui| {
+            Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+                align_menu(ui);
+                group_menu(ui, app);
+                rotate_menu(ui);
+            });
         });
     });
     // The launcher opens the Size dialog: scale, Lock aspect ratio, the original size (#2573).

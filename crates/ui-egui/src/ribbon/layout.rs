@@ -11,7 +11,7 @@ use craft::ui::runtime::env::UnitKind;
 use craft::ui::style::TypeRole;
 use craft::ui::text::NumberField;
 
-use super::arrange::{align_menu, group_menu, rotate_menu, wrap_menu};
+use super::arrange::{align_menu, group_menu, position_menu, rotate_menu, wrap_menu};
 use super::common::{menu_button, size_menu};
 use super::{Ui, WordApp, json};
 use crate::undo_marks::apply_edits;
@@ -33,28 +33,50 @@ fn heading_row(ui: &mut Ui, heading: Text) {
 
 // Layout › Margins, Orientation, Size and Columns: the caret section's setting is marked, as
 // Text Direction's is (#1206).
+// Vwrite: as Word, every preset shows its measurements, and Last Custom Setting comes first once the section has had
+// margins of its own.
 pub(super) fn margins_items(ui: &mut Ui, app: &mut WordApp) {
     let current = wordcraft_engine::cmd::page::margins_preset_at(&app.session);
-    // The two uniform presets name their margin in the measurement unit (`2,54 cm`, #838).
-    for (l, k, uniform) in [
-        ("Normal  {size} all", "normal", Some(72.0)),
-        ("Narrow  {size} all", "narrow", Some(36.0)),
-        ("Moderate", "moderate", None),
-        ("Wide", "wide", None),
-        ("Mirrored", "mirrored", None),
-        ("Office 2003 Default", "office2003", None),
-    ] {
-        let label = match uniform {
-            Some(pt) => crate::i18n::fmt(tl!(l), &[("size", &app.session.format_length(pt))]),
-            None => l.to_string(),
+    let mirrored = app.session.doc.settings.mirror_margins;
+    let x = wordcraft_engine::cmd::page::sect(&app.session);
+    let now = [x.margin_top.abs(), x.margin_bottom.abs(), x.margin_left, x.margin_right];
+    let key = egui::Id::new("vwrite.lastCustomMargins");
+    if current.is_none() && !mirrored {
+        ui.ctx().data_mut(|d| d.insert_temp(key, now));
+    }
+    let last: Option<[f32; 4]> = ui.ctx().data_mut(|d| d.get_temp::<[f32; 4]>(key));
+    let measures = |app: &WordApp, m: [f32; 4], mirror: bool| {
+        let pattern = if mirror {
+            tl!("Top: {top}  Bottom: {bottom}  Inside: {left}  Outside: {right}")
+        } else {
+            tl!("Top: {top}  Bottom: {bottom}  Left: {left}  Right: {right}")
         };
-        // Mirrored margins come from the document as well as from the preset (#1181).
-        let on = current == Some(k) || (k == "mirrored" && app.session.doc.settings.mirror_margins);
-        MenuItem::command(CommandRef::with_params("layout.margins", json!({"preset": k})))
-            .label(tl!(label.as_str()).to_string())
-            .radio_mark(on)
+        let (t, b, l, r) =
+            (app.session.format_length(m[0]), app.session.format_length(m[1]), app.session.format_length(m[2]), app.session.format_length(m[3]));
+        crate::i18n::fmt(pattern, &[("top", &t), ("bottom", &b), ("left", &l), ("right", &r)])
+    };
+    if let Some(m) = last {
+        let label = format!("{}    {}", tl!("Last Custom Setting"), measures(app, m, false));
+        MenuItem::command(CommandRef::with_params("layout.margins", json!({"top": m[0], "bottom": m[1], "left": m[2], "right": m[3], "mirror": false})))
+            .label(label)
+            .radio_mark(current.is_none() && !mirrored)
             .show(ui);
     }
+    for (l, k) in [
+        ("Margins Normal", "normal"),
+        ("Narrow", "narrow"),
+        ("Moderate", "moderate"),
+        ("Wide", "wide"),
+        ("Mirrored", "mirrored"),
+        ("Office 2003 Default", "office2003"),
+    ] {
+        let preset = wordcraft_engine::cmd::page::MARGIN_PRESETS.iter().find(|(id, _)| *id == k).map(|(_, m)| *m).unwrap_or([72.0; 4]);
+        let label = format!("{}    {}", tl!(l), measures(app, preset, k == "mirrored"));
+        // Mirrored margins come from the document as well as from the preset (#1181).
+        let on = current == Some(k) || (k == "mirrored" && mirrored);
+        MenuItem::command(CommandRef::with_params("layout.margins", json!({"preset": k}))).label(label).radio_mark(on).show(ui);
+    }
+    Divider::horizontal().show(ui);
     MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "pageSetup"}))).label(tl!("Custom Margins…")).show(ui);
 }
 
@@ -115,6 +137,12 @@ pub(super) fn layout(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                     ] {
                         MenuItem::command(CommandRef::with_params("layout.lineNumbers", json!({"value": v}))).label(tl!(l)).show(ui);
                     }
+                    // Vwrite: as Word, Suppress for Current Paragraph (the paragraphs of the selection).
+                    let suppressed = wordcraft_engine::cmd::para::selection_para(&app.session).suppress_line_numbers;
+                    MenuItem::command(CommandRef::with_params("para.set", json!({"props": {"suppressLineNumbers": !suppressed}})))
+                        .label(tl!("Suppress for Current Paragraph"))
+                        .check(suppressed)
+                        .show(ui);
                     Divider::horizontal().show(ui);
                     MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "lineNumbers"})))
                         .label(tl!("Line Numbering Options…"))
@@ -224,7 +252,7 @@ pub(super) fn layout(row: &mut RibbonRow<'_>, app: &mut WordApp) {
         },
     );
     row.group(RibbonGroup::new("layout.arrange", tl!("Arrange"), IconId::new("wordcraft.more").into()), |ui| {
-        Button::command(CommandRef::new("arrange.position")).icon(IconId::new("position")).arrangement(Arrangement::Stacked).show(ui);
+        position_menu(ui);
         wrap_menu(ui, app);
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
             Button::command(CommandRef::new("arrange.bringForward")).icon(IconId::new("bringForward")).show(ui);

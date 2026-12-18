@@ -136,7 +136,7 @@ pub(super) fn shape_format(row: &mut RibbonRow<'_>, app: &mut WordApp) {
     });
     shape_text_group(row, app);
     row.group(RibbonGroup::new("shape.arrange", tl!("Arrange"), IconId::new("wordcraft.more").into()), |ui| {
-        Button::command(CommandRef::new("arrange.position")).icon(IconId::new("position")).arrangement(Arrangement::Stacked).show(ui);
+        super::arrange::position_menu(ui);
         wrap_menu(ui, app);
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
             rotate_menu(ui);

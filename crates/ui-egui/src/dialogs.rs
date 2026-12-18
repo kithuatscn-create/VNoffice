@@ -17,6 +17,7 @@ mod find_replace;
 mod font;
 mod forms;
 pub(crate) mod host;
+mod layout_options;
 mod link;
 mod macros;
 mod mailings;
@@ -72,10 +73,13 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         "dateTime" | "columns" | "symbol" | "specialCharacters" | "field" | "insertSmartArt" | "changeChartType" | "insertChart" | "chartData"
         | "dropCap" => dialogs_insert::open(app, name, params, parent),
         "pageSetup" => page_setup::open(app, name, params, parent),
+        // Vwrite: Word's Layout dialog (Position, Text Wrapping, Size) for the selected object.
+        "layoutOptions" => layout_options::open(app, name, params, parent),
         "link" => link::open(app, name, params, parent),
         "bookmark" | "icons" => bookmarks::open(app, name, params, parent),
         "pasteSpecial" => paste_special::open(app, name, params, parent),
-        "renameDocument" | "insertTable" | "watermark" | "fieldCode" | "editFieldCode" | "tableCellMargins" => {
+        "renameDocument" | "insertTable" | "watermark" | "fieldCode" | "editFieldCode" | "tableCellMargins" | "setNumberingValue"
+        | "defineNumber" => {
             simple_forms::open(app, name, params, parent)
         }
         "wordCount" | "zoom" => dialogs_view::open(app, name, params, parent),
