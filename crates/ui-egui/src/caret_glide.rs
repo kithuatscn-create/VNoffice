@@ -9,8 +9,8 @@
 //!   [`GLIDE_SECS`], fast at first and settling ([`ease`]). The time is the same for one
 //!   character and for a whole line.
 //! - **Another move before it arrives:** it snaps to where it was heading and glides from there.
-//! - **A click moves the caret:** it glides the same way, so the eye follows it to the new place
-//!   (our choice; Word draws it at once).
+//! - **A click moves the caret:** it is drawn at its new place at once, lit, as Word draws it
+//!   (a glide there read as the caret lagging behind the pointer).
 //! - **A command from a script or the control channel:** no glide, no fade.
 //! - **The blink is a fade:** each time the caret turns on or off it takes [`GLIDE_SECS`] to get
 //!   there. A move by a key or a click turns it on the same way, from however visible it was, so
@@ -211,7 +211,14 @@ impl CaretGlide {
         // Where the caret was heading: its place last frame, or the end of the glide under way.
         let heading = self.glide.map(|g| g.to).or(was);
         let moved = heading.is_none_or(|h| distance(h, f.target) >= MIN_MOVE);
-        if edited && moved && (by_keys || by_pointer) {
+        if edited && moved && by_pointer && !f.keys {
+            // A click puts the caret at its place at once and lit, as Word draws it (Vwrite 0.2.3): a glide from
+            // the old place, or a fade in from off, reads as the caret lagging behind the click, most of all on a
+            // click into blank space past a line's end, where the caret travels the farthest.
+            self.glide = None;
+            self.fade = None;
+            return self.draw(f.target, f.target, 1.0);
+        } else if edited && moved && by_keys {
             // A key or a click turns the caret on, from however visible it was.
             self.fade = Some(FadeIn { from: was_opacity, started: f.now });
             self.glide = match heading {

@@ -273,7 +273,27 @@ impl CanvasTool for PageTextTool<'_> {
     fn hover(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
         // PLAN: assumed `ToolContext::tip(&mut self, tip: impl Into<Tooltip>)` (canvas-w1, S-L238).
         // A link's tip comes first: following the link is what a click there can do.
-        if let Some(tip) = self.link_tip(pointer.pos).or_else(|| self.revision_tip(pointer.pos)) {
+        // The same point over the same layout gives the same tip: hit-test only when the pointer moved to a new point
+        // or the document changed, not on every frame the page repaints (the caret's blink and glide repaint it).
+        let key = {
+            use std::hash::{Hash, Hasher};
+            let mut h = std::collections::hash_map::DefaultHasher::new();
+            let story = self.app.session.sel.focus.story;
+            (Arc::as_ptr(&self.layout) as usize, pointer.pos.x.to_bits(), pointer.pos.y.to_bits(), self.app.session.view.show_markup, story).hash(&mut h);
+            for pl in self.body.pages {
+                (pl.page, pl.rect.min.x.to_bits(), pl.rect.min.y.to_bits(), pl.rect.max.x.to_bits()).hash(&mut h);
+            }
+            h.finish()
+        };
+        let tip = match &self.app.canvas.hover_tip {
+            Some((k, tip)) if *k == key => tip.clone(),
+            _ => {
+                let tip = self.link_tip(pointer.pos).or_else(|| self.revision_tip(pointer.pos));
+                self.app.canvas.hover_tip = Some((key, tip.clone()));
+                tip
+            }
+        };
+        if let Some(tip) = tip {
             cx.tip(tip);
         }
     }

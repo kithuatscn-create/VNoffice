@@ -160,6 +160,10 @@ pub struct CanvasState {
     /// The caret colour last worked out and the key of the place it was worked out for, so a blink doesn't rebuild the
     /// page's draw list every frame (`cursor::caret_color_at`).
     pub(crate) caret_bg: Option<(u64, Color32)>,
+    /// The hover tip (link or tracked change) last worked out and the key of the point it was worked out for, so a
+    /// pointer resting over the page, or one in blank space, doesn't hit-test the text again on every frame
+    /// (`input::PageTextTool::hover`, Vwrite 0.2.3).
+    pub(crate) hover_tip: Option<(u64, Option<String>)>,
     /// Whether the document has tracked formatting changes, moves and deletions, by document
     /// revision: finding out walks every paragraph, too slow for every frame (#811).
     markup_facts: Cell<Option<((u64, u64), [bool; 3])>>,
@@ -459,6 +463,7 @@ impl Default for CanvasState {
             page_keys: PageKeys::default(),
             page_bodies: None,
             caret_bg: None,
+            hover_tip: None,
             markup_facts: Cell::new(None),
             scroll_to_caret: true,
             keep_view: false,
