@@ -323,6 +323,35 @@ pub fn specs() -> Vec<CommandSpec> {
             sel_result(s)
         })
         .params(r#"{"value": n}"#),
+        // Vwrite: Word's Continue Numbering: the caret's list, from the caret on, joins the list before it.
+        CommandSpec::new("para.continueNumbering", "Continue Numbering", "Home › Paragraph › Numbering", |s, _| {
+            let f = s.sel.focus.clone();
+            let n = s
+                .doc
+                .para_at(&f)
+                .and_then(|x| x.props.numbering)
+                .filter(|n| n.num != 0)
+                .ok_or_else(|| CmdError::Failed("not in a numbered list".into()))?;
+            let paths = s.doc.para_paths(f.story);
+            let before = paths
+                .iter()
+                .filter(|q| **q < f.path)
+                .rev()
+                .filter_map(|q| s.doc.para(f.story, q).and_then(|x| x.props.numbering))
+                .find(|x| x.num != 0 && x.num != n.num)
+                .ok_or_else(|| CmdError::Failed("no list before this one to continue".into()))?;
+            for path in paths.into_iter().filter(|q| *q >= f.path) {
+                let para = s.doc.para_mut(f.story, &path)?;
+                match para.props.numbering {
+                    Some(x) if x.num == n.num => {
+                        para.props.numbering = Some(NumRef { num: before.num, level: x.level });
+                        para.touch();
+                    }
+                    _ => {}
+                }
+            }
+            sel_result(s)
+        }),
         CommandSpec::new("para.defineBullet", "Define New Bullet", "Home › Paragraph › Bullets", crate::cmd::lists::define_bullet).params(
             r#"{"char"?: one character (default ★), "font"?: family (the bullet's own font; "" = the text's), "size"?: pt, "bold"?: bool, "italic"?: bool, "color"?: "RRGGBB" | "auto", "align"?: "left|center|right"} (the selected paragraphs get a list of their own; each keeps its level)"#,
         ),

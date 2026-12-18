@@ -29,6 +29,8 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
             Some(open_field_code(app, &ctx, parent, Some(field.instr.clone())))
         }
         "tableCellMargins" => open_cell_margins(app, &ctx, parent),
+        "setNumberingValue" => Some(open_set_numbering_value(app, &ctx, parent)),
+        "defineNumber" => Some(open_define_number(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -215,5 +217,74 @@ fn settle_cell_margins(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
         }
         let params: Value = json!({"top": sent[0], "left": sent[1], "bottom": sent[2], "right": sent[3]});
         app.run("table.cellMargins", params).map(|_| ())
+    })
+}
+
+/// Vwrite: Word's Set Numbering Value: start a new list at a value, or continue the list before.
+fn open_set_numbering_value(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let mut fields = DialogFields::new();
+    fields.set("mode", "new");
+    fields.set("value", 1_i64);
+    let dialog = HostedParamDialog::new(ctx, "setNumberingValue", fields, |fields| {
+        let modes = vec![
+            ("new".to_string(), Label::from(tl!("Start new list").to_string())),
+            ("continue".to_string(), Label::from(tl!("Continue from previous list").to_string())),
+        ];
+        let params = vec![
+            Param::new("mode", tl!("Numbering").to_string(), ParamKind::radio(modes, Some("new".into()))),
+            Param::new("value", tl!("Set value to:").to_string(), ParamKind::int(Some(0), Some(100_000), 1)),
+        ];
+        ParamDialog::command("setNumberingValue", tl!("Set Numbering Value").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_set_numbering_value)
+}
+
+fn settle_set_numbering_value(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        if result.fields.text("mode") == Some("continue") {
+            return app.run("para.continueNumbering", json!({})).map(|_| ());
+        }
+        let value = result.fields.int("value").unwrap_or(1).clamp(0, 100_000);
+        app.run("para.setNumberingValue", json!({ "value": value })).map(|_| ())
+    })
+}
+
+/// Vwrite: Word's Define New Number Format: the number style, the number format around it (`%1` is the number) and
+/// the value the list starts at.
+fn open_define_number(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let mut fields = DialogFields::new();
+    fields.set("format", "decimal");
+    fields.set("text", "%1.");
+    fields.set("start", 1_i64);
+    let dialog = HostedParamDialog::new(ctx, "defineNumber", fields, |fields| {
+        let styles = vec![
+            ("decimal".to_string(), Label::from("1, 2, 3, …".to_string())),
+            ("upperRoman".to_string(), Label::from("I, II, III, …".to_string())),
+            ("lowerRoman".to_string(), Label::from("i, ii, iii, …".to_string())),
+            ("upperLetter".to_string(), Label::from("A, B, C, …".to_string())),
+            ("lowerLetter".to_string(), Label::from("a, b, c, …".to_string())),
+        ];
+        let ready = fields.text("text").is_some_and(|t| t.contains("%1"));
+        let params = vec![
+            Param::new("format", tl!("Number style:").to_string(), ParamKind::choice(styles, Some("decimal".into()))),
+            Param::new("text", tl!("Number format:").to_string(), ParamKind::text("%1."))
+                .max_chars(40)
+                .hint(tl!("%1 stands for the number, such as Question %1: or (%1)").to_string()),
+            Param::new("start", tl!("Start at:").to_string(), ParamKind::int(Some(0), Some(100_000), 1)),
+        ];
+        ParamDialog::command("defineNumber", tl!("Define New Number Format").to_string(), params)
+            .ok_enabled(ready)
+            .values(Bind::bound(fields))
+            .alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_define_number)
+}
+
+fn settle_define_number(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let format = result.fields.text("format").unwrap_or("decimal").to_string();
+        let text = result.fields.text("text").unwrap_or("%1.").to_string();
+        let start = result.fields.int("start").unwrap_or(1).clamp(0, 100_000);
+        app.run("para.defineNumber", json!({ "format": format, "text": text, "start": start })).map(|_| ())
     })
 }

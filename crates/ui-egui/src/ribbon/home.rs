@@ -443,7 +443,17 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                                     MenuItem::command(CommandRef::with_params("para.listLevel", json!({"level": level}))).label(label).show(ui);
                                 }
                             });
+                            // Vwrite: as Word, Define New Number Format… and Set Numbering Value… under Change List Level,
+                            // then Restart at 1 and Continue Numbering.
+                            MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "defineNumber"})))
+                                .label(tl!("Define New Number Format…").to_string())
+                                .show(ui);
+                            MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "setNumberingValue"})))
+                                .label(tl!("Set Numbering Value…").to_string())
+                                .show(ui);
+                            Divider::horizontal().show(ui);
                             MenuItem::command(CommandRef::new("para.restartNumbering")).label(tl!("Restart at 1").to_string()).show(ui);
+                            MenuItem::command(CommandRef::new("para.continueNumbering")).label(tl!("Continue Numbering").to_string()).show(ui);
                         })),
                     )
                     .icon(crate::icons::spec("numbering"))

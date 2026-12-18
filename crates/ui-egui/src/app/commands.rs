@@ -1332,6 +1332,9 @@ fn input_dialog_table(id: &str, params: &Value) -> Option<&'static str> {
         "table.fromText" if no_settings(params) => Some("textToTable"),
         "table.toText" if no_settings(params) => Some("tableToText"),
         "para.tabs" if no_settings(params) => Some("tabs"),
+        // Vwrite: from the Quick Access Toolbar or a custom group, these open their dialogs.
+        "para.setNumberingValue" if !has_value(params, "value") => Some("setNumberingValue"),
+        "para.defineNumber" if !has_value(params, "format") => Some("defineNumber"),
         "para.borders" if no_settings(params) => Some("borders"),
         "design.pageBorders" if no_settings(params) => Some("pageBorders"),
         _ => None,
